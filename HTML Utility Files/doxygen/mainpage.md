@@ -57,10 +57,22 @@ Commands
 | Run the engine checks | `node "HTML Utility Files/test.js"` |
 | Generate these docs | double-click `Generate docs.bat` in the project folder (or run `HTML Utility Files\doxygen\docs.ps1`) |
 
-Design rules (frame-break) {#design_rules}
+Design Direction {#design_rules}
 --------------------------
 
-The look follows [cassette](https://github.com/fraawlen/cassette): labels "break out" of a panel by
+I designed this in inspiration from a few areas of personal interest:
+
+- Movies akin to Blade Runner, BR 2049, Alien/Aliens, and other 80s-90s science fiction prior to flat panel screens and LED backlights.
+- Cassette Futurism: a modern term for the general look of what I described above and Sony's incredible design language of that era  
+- Cyber Decks: This project is in part due to me wanting to build one particularly for calibrations with NC manufacturing machines benefiting operators and programmers.
+- Cyberpunk: The game, the aesthetic associated with it, and the general ethos
+- Fallout PIP-Boy
+- The Rolodex inspired UI interactions in the TV show Severance
+- Mechs and their dashboards
+- Making tech fun and for the enjoyment of it
+
+
+Frame-Break follows [cassette](https://github.com/fraawlen/cassette): labels "break out" of a panel by
 attaching to its frame line instead of floating inside it. When a panel holds more than one kind of
 information:
 
