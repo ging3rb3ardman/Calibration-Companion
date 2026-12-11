@@ -1,0 +1,8 @@
+# Dependencies and portable tools (see README.md)
+node_modules/
+.tools/
+
+# Generated
+docs/
+_site/
+HTML Utility Files/test-runner.html

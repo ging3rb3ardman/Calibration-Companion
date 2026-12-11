@@ -1,0 +1,61 @@
+# Doxygen configuration for Calibration Companion: only the settings that differ from Doxygen's defaults.
+# Run it with docs.ps1 (or `npm run docs`) from anywhere; Doxygen itself runs in this folder, so every path
+# below is relative to it. Output: docs/html/index.html at the project root (git-ignored).
+
+PROJECT_NAME           = "Calibration Companion"
+# Version in the header: docs.ps1 sets CC_REVISION from the latest git tag (or the GitHub workflow from
+# the release tag).
+PROJECT_NUMBER         = "$(CC_REVISION)"
+PROJECT_BRIEF          = "Checklist and calculator for OrcaSlicer's filament calibration"
+OUTPUT_DIRECTORY       = ../../docs
+FULL_PATH_NAMES        = NO
+
+# ---- sources ----
+# The page is built from these; build.ps1 is PowerShell (no Doxygen parser) and is described on the main page.
+INPUT                  = mainpage.md \
+                         ../materials.config.js \
+                         ../steps.config.js \
+                         ../engine.js \
+                         ../app.js \
+                         ../app.css \
+                         ../template.html \
+                         ../test.js \
+                         ../material.entry.js \
+                         doxy-filter.js
+USE_MDFILE_AS_MAINPAGE = mainpage.md
+INPUT_ENCODING         = UTF-8
+
+# Doxygen has no JavaScript, CSS or HTML-template parser: doxy-filter.js rewrites the declarations and doc
+# comments into C++ that Doxygen reads (and blanks the rest, keeping line numbers).
+EXTENSION_MAPPING      = js=C++ css=C++ html=C++
+FILTER_PATTERNS        = *.js="node doxy-filter.js" \
+                         *.css="node doxy-filter.js" \
+                         *.html="node doxy-filter.js"
+# The source pages show the real, unfiltered files, doc comments included.
+FILTER_SOURCE_FILES    = NO
+SOURCE_BROWSER         = YES
+STRIP_CODE_COMMENTS    = NO
+
+# ---- reading the comments ----
+# /** First sentence. */ is the brief description (JSDoc style, which editors also show on hover).
+JAVADOC_AUTOBRIEF      = YES
+# No classes or namespaces: present the files as C-style modules of functions and variables.
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+# Keep members in source order (the order the sections explain them in).
+SORT_MEMBER_DOCS       = NO
+
+# ---- output ----
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+# Dark, tinted towards the page's Ember orange.
+HTML_COLORSTYLE        = DARK
+HTML_COLORSTYLE_HUE    = 14
+HTML_COLORSTYLE_SAT    = 90
+
+# ---- messages ----
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_AS_ERROR          = NO

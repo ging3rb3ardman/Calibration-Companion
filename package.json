@@ -1,0 +1,18 @@
+{
+  "name": "calibration-companion",
+  "private": true,
+  "description": "Build tooling only. The deliverable is the single self-contained calibration-companion.html.",
+  "scripts": {
+    "bundle:material": "rollup -c rollup.config.mjs",
+    "build": "npm run bundle:material && powershell -ExecutionPolicy Bypass -File \"HTML Utility Files/build.ps1\"",
+    "docs": "powershell -ExecutionPolicy Bypass -File \"HTML Utility Files/doxygen/docs.ps1\""
+  },
+  "dependencies": {
+    "@material/web": "2.5.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-terser": "1.0.2",
+    "rollup": "4.65.0"
+  }
+}

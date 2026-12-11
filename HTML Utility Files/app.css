@@ -1,0 +1,878 @@
+/**
+ * @file app.css
+ * @brief The look: a cassette-futurism theme (dark only) on Material Web components.
+ *
+ * After fraawlen's "cassette" GUI toolkit: square everything, monospace type, framed "windows", LED status
+ * beacons, hatched locked steps, dot leaders and instrument-style readouts.
+ *
+ * @par Map of this file
+ * - **palettes** (`:root`): the two colourways as roles, mapped onto Material's `--md-sys-*` tokens
+ * - **base, layout**: static page: the window never scrolls; the tread stage fills the rest
+ * - **frame-break cells**: `.hang` / `.cell`: labels that attach to a frame's edge instead of floating
+ * - **header, filament bar**: the brand window with hung tabs; the "spool label" filament frame
+ * - **steps**: cards, step-number block, status beacons, fields, result readout
+ * - **summary, dialogs, snackbar**
+ * - **tank tread**: `#steps` in 3D perspective, the fixed centre slot (`#focus-frame`), switch fades
+ * - **celebration**: run / retract / feed / settle / lock / lights
+ * - **Cassette details on Material Web**: buttons with the cut corner, segmented sets, the palette toggle
+ * - **slot labels**: cells on the slot's frame that slide out from behind it
+ * - **small screens, phone chrome, reduced motion**: phone layout; the header + filament panel folded into one bar
+ *
+ * @par Palettes
+ * Two colourways, chosen in the header (`prefs.palette`, `[data-palette]` on `<html>`): Ember (default)
+ * and Phosphor. Each palette fills the same roles (`--c-*`); those are mapped once onto the tokens
+ * Material Web reads (`--md-sys-color-*`), so every `md-*` component follows the palette. Shapes are
+ * square (all `--md-sys-shape-corner-*` = 0) and type is monospace (IBM Plex Mono UI, Share Tech Mono
+ * titles/readouts).
+ * - bg / panel / group / high / highest / lowest = tinted surfaces
+ * - line = quiet structure (field borders, frames); line-2 = dividers
+ * - frame = "where you are" (open step, active tab, focus, progress)
+ * - btn = "what you can press"
+ * - done / warn / err = status (always with a text label)
+ *
+ * No white or near-white anywhere: text is tinted into the palette hue, and every "selected / inverted"
+ * fill (method cell, palette toggle, In-progress LED) uses the frame colour. Contrast (WCAG 2.x AA: 4.5:1
+ * for text, 3:1 for borders and LEDs) was checked for every pair in both palettes. Sources: @ref credits.
+ */
+:root, :root[data-palette="ember"] {
+  --c-bg: #17110d; --c-lowest: #120d0a; --c-panel: #201712; --c-group: #281c15; --c-high: #30221a; --c-highest: #3a2a20;
+  --c-line: #917060; --c-line-2: #43302a; --c-text: #e8c9a8; /* sand: no white anywhere */ --c-dim: #bea898;
+  --c-frame: #d74525; --c-frame-text: #f08a64; --c-on-frame: #000000;
+  --c-btn: #f2b33d; --c-on-btn: #1a1206;
+  --c-done: #7fc2b5;
+  --c-warn: #f2b33d; --c-warn-container: #3d2a10; --c-on-warn-container: #ffdca0;
+  --c-err: #ff6a55; --c-on-err: #2a0804; --c-err-container: #4a1810; --c-on-err-container: #ffd9d2;
+  --c-off: #3b2b22; --c-off-line: #120c09; --c-stripe: #3a2a22;
+}
+:root[data-palette="phosphor"] {
+  --c-bg: #0f120b; --c-lowest: #0b0e08; --c-panel: #151a10; --c-group: #1a2013; --c-high: #212818; --c-highest: #29321e;
+  --c-line: #62744b; --c-line-2: #323c27; --c-text: #c9e3a0; /* pale phosphor green: no white anywhere */ --c-dim: #a9b697;
+  --c-frame: #81d109; --c-frame-text: #81d109; --c-on-frame: #0d1204;
+  --c-btn: #81d109; --c-on-btn: #0d1204;
+  --c-done: #5ec4d6;
+  --c-warn: #f2b33d; --c-warn-container: #33290e; --c-on-warn-container: #ffdca0;
+  --c-err: #ff6a4d; --c-on-err: #2a0804; --c-err-container: #4a1810; --c-on-err-container: #ffd9d2;
+  --c-off: #2e3626; --c-off-line: #0b0e08; --c-stripe: #2a3320;
+}
+:root {
+  color-scheme: dark;
+
+  /* Material roles <- palette roles */
+  --md-sys-color-primary: var(--c-btn); --md-sys-color-on-primary: var(--c-on-btn);
+  --md-sys-color-primary-container: var(--c-frame); --md-sys-color-on-primary-container: var(--c-on-frame);
+  --md-sys-color-secondary: var(--c-frame-text); --md-sys-color-on-secondary: var(--c-on-frame);
+  --md-sys-color-secondary-container: var(--c-highest); --md-sys-color-on-secondary-container: var(--c-text);
+  --md-sys-color-tertiary: var(--c-frame-text); --md-sys-color-on-tertiary: var(--c-on-frame);
+  --md-sys-color-tertiary-container: var(--c-highest); --md-sys-color-on-tertiary-container: var(--c-text);
+  --md-sys-color-error: var(--c-err); --md-sys-color-on-error: var(--c-on-err);
+  --md-sys-color-error-container: var(--c-err-container); --md-sys-color-on-error-container: var(--c-on-err-container);
+  --md-sys-color-background: var(--c-bg); --md-sys-color-on-background: var(--c-text);
+  --md-sys-color-surface: var(--c-bg); --md-sys-color-on-surface: var(--c-text);
+  --md-sys-color-surface-variant: var(--c-line-2); --md-sys-color-on-surface-variant: var(--c-dim);
+  --md-sys-color-surface-dim: var(--c-bg); --md-sys-color-surface-bright: var(--c-highest);
+  --md-sys-color-surface-container-lowest: var(--c-lowest); --md-sys-color-surface-container-low: var(--c-panel);
+  --md-sys-color-surface-container: var(--c-group); --md-sys-color-surface-container-high: var(--c-high);
+  --md-sys-color-surface-container-highest: var(--c-highest);
+  --md-sys-color-outline: var(--c-line); --md-sys-color-outline-variant: var(--c-line-2);
+  --md-sys-color-inverse-surface: var(--c-highest); --md-sys-color-inverse-on-surface: var(--c-text);
+  --md-sys-color-inverse-primary: var(--c-frame);
+  --md-sys-color-surface-tint: transparent; --md-sys-color-shadow: #000000; --md-sys-color-scrim: #000000;
+
+  --md-ref-typeface-brand: 'Share Tech Mono', 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --md-ref-typeface-plain: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* square everything (Cassette) */
+  --md-sys-shape-corner-none: 0px; --md-sys-shape-corner-extra-small: 0px; --md-sys-shape-corner-small: 0px;
+  --md-sys-shape-corner-medium: 0px; --md-sys-shape-corner-large: 0px; --md-sys-shape-corner-extra-large: 0px;
+  --md-sys-shape-corner-full: 0px;
+
+  /* motion: material-web doesn't read --md-sys-motion (docs/theming), so these are only for our own CSS */
+  --x-ease: cubic-bezier(0.2, 0, 0, 1); --x-ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --x-dur-short: 150ms; --x-dur-medium: 300ms; --x-flip: 432ms; /* --x-flip must match FLIP_MS in app.js */
+  /* Step switch = fade-out (--x-lens-out) then flip + fade-in together: 216 + 584 = 800ms total.
+     --x-lens-out must match LENS_OUT_MS in app.js. */
+  --x-lens-out: 216ms; --x-lens: 584ms;
+  --x-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --x-cut: 9px; /* Cassette cut corner on filled buttons */
+
+  /* component-wide token overrides */
+  --md-icon-size: 24px;
+  --md-dialog-container-color: var(--md-sys-color-surface-container-high);
+  --md-menu-container-color: var(--md-sys-color-surface-container-high);
+  --md-list-container-color: transparent;
+  --md-elevated-card-container-elevation: 0;
+  /* text fields: focus = the frame colour ("where you are") */
+  --md-outlined-text-field-focus-outline-color: var(--c-frame);
+  --md-outlined-text-field-focus-label-text-color: var(--c-frame-text);
+  --md-outlined-text-field-focus-caret-color: var(--c-frame-text);
+  --md-outlined-text-field-caret-color: var(--c-frame-text);
+  /* segmented buttons: selected cell filled with the frame colour ("where you are"), no check icon (no-checkmark in app.js) */
+  --md-outlined-segmented-button-selected-container-color: var(--c-frame);
+  --md-outlined-segmented-button-selected-label-text-color: var(--c-on-frame);
+  --md-outlined-segmented-button-selected-hover-label-text-color: var(--c-on-frame);
+  --md-outlined-segmented-button-selected-focus-label-text-color: var(--c-on-frame);
+  --md-outlined-segmented-button-selected-pressed-label-text-color: var(--c-on-frame);
+  --md-outlined-segmented-button-selected-hover-state-layer-color: var(--c-on-frame);
+  --md-outlined-segmented-button-selected-pressed-state-layer-color: var(--c-on-frame);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* component display rules must not defeat the hidden attribute */
+html, body { background: var(--md-sys-color-background); color: var(--c-text); height: 100%; overflow: hidden; } /* static page: nothing scrolls the window */
+body {
+  margin: 0; color: var(--md-sys-color-on-background); font-family: var(--md-ref-typeface-plain);
+  font-size: 14px; line-height: 20px; -webkit-font-smoothing: antialiased;
+  font-synthesis: none; /* Share Tech Mono has one weight: never fake-bold it */
+}
+/* Un-upgraded custom elements (before the bundle runs) shouldn't flash unstyled content. */
+:not(:defined) { visibility: hidden; }
+md-icon > svg { width: 100%; height: 100%; display: block; }
+h1, h2, p { margin: 0; }
+
+/* ---------- layout ---------- */
+/* Safe areas: the page may be drawn under a phone's status and gesture bars (viewport-fit=cover; the Android app
+   always is). Capacitor's SystemBars sets --safe-area-inset-*; browsers give env(). Both are 0 on a desktop. */
+:root {
+  --safe-t: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-r: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --safe-b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-l: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+.page { max-width: 820px; margin: 0 auto; padding: calc(8px + var(--safe-t)) calc(16px + var(--safe-r)) var(--safe-b) calc(16px + var(--safe-l)); height: 100dvh; display: flex; flex-direction: column; }
+.page > .top-bar { flex: none; }
+/* Checklist = filament card (fixed) + tread stage (fills the rest). Summary scrolls inside its panel. */
+#panel-checklist { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#panel-checklist > .session { flex: none; }
+#panel-summary { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -16px; padding: 0 16px 24px; }
+#tread-stage { flex: 1; min-height: 140px; position: relative; overflow: clip; margin: 0 -16px; }
+/* ---------- frame-break cells (after the Cassette banner; rules R1-R6 on the docs main page) ----------
+   Cells attach to a frame's edge and share its line: .hang.tl / .tr rest on the top line, .hang.bl / .br
+   hang from the bottom line. They're placed against the frame's padding box, so a cell's 2px border lands
+   exactly on the frame's 2px border (--cell-line = that frame's line colour). Filled (.on, pressed,
+   selected) = the current one (R4). Boxed = pressable, in the action colour (R5); bare .meta is info. */
+.hang { position: absolute; display: flex; align-items: center; z-index: 2; }
+.hang.tl { left: -2px; bottom: 100%; }
+.hang.tr { right: -2px; bottom: 100%; }
+.hang.bl { left: -2px; top: 100%; }
+.hang.br { right: -2px; top: 100%; }
+.cell {
+  position: relative; flex: none; height: 28px; margin: 0; padding: 0 10px; display: inline-flex; align-items: center; gap: 7px;
+  white-space: nowrap; border: 2px solid var(--cell-line, var(--c-line)); border-radius: 0; background: var(--c-bg); color: var(--c-text);
+  font: 500 11px/1 var(--md-ref-typeface-plain); letter-spacing: 0.12em; text-transform: uppercase;
+  outline: none; --md-icon-size: 16px; --md-focus-ring-shape: 0;
+  --cut: 6px; --cut-w: var(--b2, 2px); --cut-x: 6px; --cut-line: var(--cell-line, var(--c-line)); /* when cut (corner kit below) */
+}
+.cell + .cell { margin-left: -2px; }
+.cell.tall { height: 32px; padding: 0 14px; font-size: 12px; }
+.cell.ic { padding: 0 6px; --md-icon-size: 18px; }
+button.cell { appearance: none; cursor: pointer; color: var(--c-btn); }
+.cell.on, .cell[aria-pressed="true"], .cell[aria-selected="true"] {
+  background: var(--c-frame); border-color: var(--c-frame); color: var(--c-on-frame); z-index: 1; --cut-line: var(--c-frame);
+  --md-ripple-hover-color: var(--c-on-frame); --md-ripple-pressed-color: var(--c-on-frame);
+}
+.meta {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--c-dim);
+  font: 500 10.5px/1 var(--md-ref-typeface-plain); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.meta .slash { color: var(--c-frame-text); }
+.led { display: block; width: 8px; height: 8px; flex: none; background: var(--c-done); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-done) 40%, black); }
+
+/* ---------- corner cuts (Cassette's 45° chamfer) ----------
+   One corner per element is cut off at 45°, never more, so the cut reads as a mark rather than a shape:
+   - Plates (filled tiles, frames, popups): the bottom-right corner, like the filled buttons (Cassette cuts
+     its buttons there). It's the corner R3 leaves for children and actions, so a cut there points at them.
+     Not cut: frames with something attached at that corner (the filament panel's tags), the open step's
+     double-line slot frame (drawn with box-shadow rings, which can't follow a cut) and the logo tile beside
+     the title (it reads better as a plain square).
+   - Hung cell groups: the cell at the group's free end (away from the corner it's anchored to), on the side
+     away from the line it hangs on, so the cut never touches that line. Tabs hanging bottom-left: the last
+     tab's bottom-right; the palette / selector cells resting top-right: the first cell's top-left; and so on.
+     Exception: the celebration message hanging from the filament panel's bottom-left is cut bottom-left, on
+     the panel's own left edge line rather than at its free end.
+   - Step cards and their step-number block are both cut bottom-left, the block nested in the card's corner:
+     the block sits --avatar-gap in from the card's left and bottom edges, and the card's cut is sized so its
+     diagonal runs the same distance from the block's (see .step).
+   - Text fields, chips and segmented buttons stay square: inputs read as "type here", cuts as "press / look".
+     So do the boxes that sit among the fields in a step's body (the result readout and the G-code / model
+     snippet): next to square text fields a cut box read as one more field shape, so they stay plain frames.
+   How: --cut-poly is the corner's polygon. It reaches --cut-x past the other three edges (room for a focus
+   ring or a shadow) while the chamfer line itself stays exactly --cut in from the corner. The line along the
+   chamfer (::after) carries the border round it: a solid band in --cut-line, cut to shape by --cut-band, as
+   thick as the border (--cut-w measured square to the diagonal, so a band k = --cut-w × √2 deep along each
+   edge). It runs right into both straight borders, so the corner is mitred like a picture frame and there's
+   no notch at the joins. (A 45° gradient band was used first: Chromium draws hard gradient stops without
+   anti-aliasing, so the diagonal came out as a staircase that looked heavier or lighter than the border,
+   and the ::after square, only --cut wide, cut the band's ends short of the borders.) The band's outer edge
+   reaches 1px past the chamfer (the 1px in each --cut-band), so only the element's own clip shapes that edge.
+   When both edges sat on the same line, both were anti-aliased: the half-covered pixels along the cut were
+   faded twice, and the diagonal came out thinner and patchier than the straight borders. --cut-w is
+   --b2, the width the browser really draws a 2px border at (whole device pixels: 1.6px at 125% display
+   scaling), measured by app.js (syncBorderWidth); a plain 2px band was thicker than the borders it joins
+   at those scales and stood off their outer edge. Elements are cut
+   one of two ways:
+   - clipped (cells, tiles): clip-path on the element itself;
+   - plated (frames with cells hung outside them, which a clip would hide): the element's own border is
+     transparent (so the hung cells still land on it) and ::before paints the frame, background --cut-bg and
+     border --cut-line, as a plate behind the content, and only the plate is clipped.
+   Popups live in shadow DOM: menus and dialogs get the same cut through an adopted stylesheet (app.js
+   CUT_SHEETS). */
+:is(.top-bar, md-filled-card.summary, #tabs > .cell:last-child) {
+  --cut-band: polygon(calc(100% - var(--cut) + 1px) 100%, 100% calc(100% - var(--cut) + 1px), 100% calc(100% - var(--cut) - (var(--cut-w) * 1.4142)), calc(100% - var(--cut) - (var(--cut-w) * 1.4142)) 100%);
+  --cut-poly: polygon(calc(0px - var(--cut-x, 0px)) calc(0px - var(--cut-x, 0px)), calc(100% + var(--cut-x, 0px)) calc(0px - var(--cut-x, 0px)),
+    calc(100% + var(--cut-x, 0px)) calc(100% - var(--cut) - var(--cut-x, 0px)), calc(100% - var(--cut) - var(--cut-x, 0px)) calc(100% + var(--cut-x, 0px)),
+    calc(0px - var(--cut-x, 0px)) calc(100% + var(--cut-x, 0px)));
+}
+:is(.top-bar, md-filled-card.summary, #tabs > .cell:last-child)::after {
+  right: calc(0px - var(--cut-w)); bottom: calc(0px - var(--cut-w));
+}
+:is(.fil-tags > .cell:not(.tag-ghost):not(.cell:not(.tag-ghost) ~ *), #slot-labels .hang.br > .cell:not([hidden]):not(.cell:not([hidden]) ~ *), #cele-msg .cell:first-child, .avatar, #steps > .step) {
+  --cut-band: polygon(calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px), 0 calc(100% - var(--cut) - (var(--cut-w) * 1.4142)), calc(var(--cut) + (var(--cut-w) * 1.4142)) 100%);
+  --cut-poly: polygon(calc(0px - var(--cut-x, 0px)) calc(0px - var(--cut-x, 0px)), calc(100% + var(--cut-x, 0px)) calc(0px - var(--cut-x, 0px)),
+    calc(100% + var(--cut-x, 0px)) calc(100% + var(--cut-x, 0px)), calc(var(--cut) + var(--cut-x, 0px)) calc(100% + var(--cut-x, 0px)),
+    calc(0px - var(--cut-x, 0px)) calc(100% - var(--cut) - var(--cut-x, 0px)));
+}
+:is(.fil-tags > .cell:not(.tag-ghost):not(.cell:not(.tag-ghost) ~ *), #slot-labels .hang.br > .cell:not([hidden]):not(.cell:not([hidden]) ~ *), #cele-msg .cell:first-child, .avatar)::after {
+  left: calc(0px - var(--cut-w)); bottom: calc(0px - var(--cut-w));
+}
+:is(#app-actions .pt-btn:first-child, .fil-top .fil-pick) {
+  --cut-band: polygon(calc(var(--cut) - 1px) 0, 0 calc(var(--cut) - 1px), 0 calc(var(--cut) + (var(--cut-w) * 1.4142)), calc(var(--cut) + (var(--cut-w) * 1.4142)) 0);
+  --cut-poly: polygon(calc(var(--cut) + var(--cut-x, 0px)) calc(0px - var(--cut-x, 0px)), calc(100% + var(--cut-x, 0px)) calc(0px - var(--cut-x, 0px)),
+    calc(100% + var(--cut-x, 0px)) calc(100% + var(--cut-x, 0px)), calc(0px - var(--cut-x, 0px)) calc(100% + var(--cut-x, 0px)),
+    calc(0px - var(--cut-x, 0px)) calc(var(--cut) + var(--cut-x, 0px)));
+}
+:is(#app-actions .pt-btn:first-child, .fil-top .fil-pick)::after { left: calc(0px - var(--cut-w)); top: calc(0px - var(--cut-w)); }
+:is(#slot-labels .hang.tl > .cell:not([hidden]):not(:has(~ .cell:not([hidden]))), .calc-btn) {
+  --cut-band: polygon(calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% calc(var(--cut) + (var(--cut-w) * 1.4142)), calc(100% - var(--cut) - (var(--cut-w) * 1.4142)) 0);
+  --cut-poly: polygon(calc(0px - var(--cut-x, 0px)) calc(0px - var(--cut-x, 0px)), calc(100% - var(--cut) - var(--cut-x, 0px)) calc(0px - var(--cut-x, 0px)),
+    calc(100% + var(--cut-x, 0px)) calc(var(--cut) + var(--cut-x, 0px)), calc(100% + var(--cut-x, 0px)) calc(100% + var(--cut-x, 0px)),
+    calc(0px - var(--cut-x, 0px)) calc(100% + var(--cut-x, 0px)));
+}
+:is(#slot-labels .hang.tl > .cell:not([hidden]):not(:has(~ .cell:not([hidden]))), .calc-btn)::after { right: calc(0px - var(--cut-w)); top: calc(0px - var(--cut-w)); }
+/* the line along the chamfer (every cut element) */
+:is(.top-bar, .avatar, md-filled-card.summary, #tabs > .cell:last-child, #cele-msg .cell:first-child, #steps > .step,
+    .fil-tags > .cell:not(.tag-ghost):not(.cell:not(.tag-ghost) ~ *), #slot-labels .hang.br > .cell:not([hidden]):not(.cell:not([hidden]) ~ *),
+    #app-actions .pt-btn:first-child, .fil-top .fil-pick, #slot-labels .hang.tl > .cell:not([hidden]):not(:has(~ .cell:not([hidden]))), .calc-btn)::after {
+  --cut-k: calc(var(--cut-w, 0px) * 1.4142); /* the band's depth along an edge: --cut-w square to the 45° line */
+  content: ''; position: absolute; width: calc(var(--cut) + var(--cut-k) + 1px); height: calc(var(--cut) + var(--cut-k) + 1px);
+  z-index: 1; pointer-events: none; background: var(--cut-line, transparent); clip-path: var(--cut-band);
+}
+/* clipped */
+:is(.avatar, #steps > .step, #tabs > .cell:last-child, #cele-msg .cell:first-child,
+    .fil-tags > .cell:not(.tag-ghost):not(.cell:not(.tag-ghost) ~ *), #slot-labels .hang.br > .cell:not([hidden]):not(.cell:not([hidden]) ~ *),
+    #app-actions .pt-btn:first-child, .fil-top .fil-pick, #slot-labels .hang.tl > .cell:not([hidden]):not(:has(~ .cell:not([hidden]))), .calc-btn) {
+  clip-path: var(--cut-poly);
+}
+/* Step cards: the frame is an inset outline, not a border, so the chamfer line sits in the box's own corner.
+   The open card is clipped square by layoutTread (inline clip-path) and framed by the slot, so it has no line. */
+#steps > .step::after { left: 0; bottom: 0; }
+#steps > .step:is(.open, .parked)::after { display: none; }
+/* plated */
+:is(.top-bar, md-filled-card.summary) { isolation: isolate; border-color: transparent; background: none; }
+:is(.top-bar, md-filled-card.summary)::before {
+  content: ''; position: absolute; inset: calc(0px - var(--cut-w)); z-index: -1; pointer-events: none;
+  background: var(--cut-bg); border: var(--cut-w) solid var(--cut-line); clip-path: var(--cut-poly);
+}
+
+/* ---------- header "B · hung tabs": the window holds the brand only ----------
+   Subtitle = unboxed meta above the top-left; palette + help cells rest on the top-right edge; the tabs
+   hang from the bottom-left (the margins leave room for both). */
+.top-bar {
+  position: relative; margin: 30px 0 56px; padding: 14px 16px; /* 56px: room for the hung tabs + clear air before the filament frame */
+  border: 2px solid; /* plated, cut bottom-right (corner cuts) */
+  --cut: 14px; --cut-w: var(--b2, 2px); --cut-bg: var(--md-sys-color-surface-container-low); --cut-line: var(--c-line);
+  --brand-size: clamp(28px, 4.5vw, 44px);
+}
+/* Brand: icon tile and title share one size (--brand-size) that scales with the window. */
+.brand-line { display: flex; align-items: center; gap: calc(var(--brand-size) * 0.32); min-width: 0; }
+.top-bar .logo {
+  position: relative; width: var(--brand-size); height: var(--brand-size); flex: none; display: grid; place-items: center;
+  background: var(--c-frame); color: var(--c-on-frame);
+  --md-icon-size: calc(var(--brand-size) * 0.6);
+}
+.brand-title {
+  margin: 0; font-family: var(--md-ref-typeface-brand); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase;
+  font-size: calc(var(--brand-size) * 0.8); line-height: var(--brand-size); /* lettering fills the icon tile height */
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.brand-sub { position: absolute; left: 0; bottom: calc(100% + 10px); margin: 0; } /* centred on the 32px cells at the right */
+#tabs .tab-count { font: 400 14px/1 var(--md-ref-typeface-brand); letter-spacing: 0.04em; }
+#tabs .tab-count:empty { display: none; }
+
+/* ---------- cards (labs md-filled-card) ---------- */
+md-filled-card { margin-bottom: 12px; }
+.summary { /* same frame as the filament bar, plated with a cut bottom-right (corner cuts) */
+  position: relative; --md-filled-card-container-color: transparent; padding: 20px 16px 16px; border: 2px solid;
+  --cut: 14px; --cut-w: var(--b2, 2px); --cut-bg: var(--md-sys-color-surface-container); --cut-line: var(--c-line);
+}
+
+/* ---------- filament bar "spool label" ----------
+   One datum inside (the name). Top-right: save meta + selector cell; bottom-right: hanging tag cells
+   (margin-bottom leaves room for them). Inside under the name: a quiet gauge. */
+.session {
+  position: relative; margin: 0 0 34px; padding: 12px 6px 14px 16px;
+  --md-filled-card-container-color: var(--md-sys-color-surface-container); border: 2px solid var(--c-line);
+}
+.fil-top .save-meta { margin-right: 12px; }
+.save-meta[data-state="unsaved"], .save-meta[data-state="saving"] { color: var(--c-frame-text); }
+.save-meta[data-state="unsaved"] .led, .save-meta[data-state="saving"] .led { background: var(--c-frame); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-frame) 40%, black); }
+.save-meta[data-state="saving"] .led { animation: beacon-blink 1s steps(1) infinite; }
+.fil-pick .pick-k { color: var(--c-dim); }
+.fil-pick .pick-num { font: 400 14px/1 var(--md-ref-typeface-brand); letter-spacing: 0.06em; }
+.fil-pick md-icon { margin: 0 -3px 0 -2px; }
+.fil-row { display: flex; align-items: center; gap: 12px; }
+.fil-name {
+  flex: 1; min-width: 0; height: 40px; margin: 0; padding: 0 2px; border: 0; border-bottom: 1px dashed var(--c-line); border-radius: 0;
+  background: transparent; color: var(--md-sys-color-on-surface); caret-color: var(--c-frame-text); outline: none;
+  font: 400 28px/1 var(--md-ref-typeface-brand); letter-spacing: 0.04em; text-transform: uppercase; text-overflow: ellipsis;
+}
+.fil-name::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+.fil-name:hover { border-bottom-color: var(--md-sys-color-on-surface-variant); }
+.fil-name:focus { border-bottom: 1px solid var(--c-frame); box-shadow: 0 1px 0 var(--c-frame); } /* 2px, no layout shift */
+.session-icons { display: flex; align-items: center; flex: none; }
+/* Gauge: done = frame colour, skipped = solid line, remaining = square dots (dimmer, scrolling: see squareDots). */
+.gauge { display: flex; align-items: center; gap: 14px; margin: 10px 10px 0 0; }
+.gauge md-linear-progress {
+  --md-linear-progress-track-height: 4px; --md-linear-progress-active-indicator-height: 4px; --md-linear-progress-track-shape: 0;
+  --md-linear-progress-active-indicator-color: var(--c-frame); --md-linear-progress-track-color: var(--c-line-2); --x-buffer-color: var(--c-line);
+}
+.gauge md-linear-progress { flex: 1; min-width: 0; }
+.gauge-text { font: 500 10.5px/1 var(--md-ref-typeface-plain); letter-spacing: 0.14em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+.gauge-text b { font: 400 15px/1 var(--md-ref-typeface-brand); letter-spacing: 0.04em; color: var(--md-sys-color-on-surface); }
+.fil-tags .cell.tag { color: var(--c-text); }
+.fil-tags .cell.tag.on { color: var(--c-on-frame); }
+.fil-tags .cell.more { color: var(--md-sys-color-on-surface-variant); }
+/* Drag to reorder: tags can be picked up; the one being dragged rides above the others in the frame
+   colour (in the bar its border stays on the panel's line: it only moves sideways). */
+.fil-tags .cell.tag:not(.more), md-chip-set md-input-chip { cursor: grab; touch-action: none; }
+.fil-tags.sorting, .fil-tags.sorting *, md-chip-set.sorting, md-chip-set.sorting * { cursor: grabbing; }
+.fil-tags .cell.tag.sorting { z-index: 3; --cell-line: var(--c-frame); }
+md-chip-set md-input-chip.sorting { z-index: 3; position: relative; outline: 2px solid var(--c-frame); outline-offset: 0; background: var(--c-highest); }
+.tag-hint { margin-top: -6px; }
+/* saved-filaments menu (selector cell): number cells, the current one filled */
+.fil-menu .fil-no {
+  /* as wide as the padded numbers (--fil-digits, set by fillPickMenu; Share Tech Mono is monospaced), never under the 30px it always was */
+  width: max(30px, calc(var(--fil-digits, 2) * 1ch + 14px)); height: 26px; display: grid; place-items: center; border: 2px solid var(--c-line);
+  font: 400 14px/1 var(--md-ref-typeface-brand); color: var(--md-sys-color-on-surface);
+}
+.fil-menu .fil-item.current .fil-no { background: var(--c-frame); border-color: var(--c-frame); color: var(--c-on-frame); }
+.menu-anchor { position: relative; display: inline-flex; }
+.tag-add { width: 100%; }
+.tag-materials { display: grid; gap: 6px; }
+.tags-empty { color: var(--md-sys-color-on-surface-variant); }
+.push { margin-left: auto; }
+.storage-msg { display: flex; gap: 8px; align-items: center; margin-top: 8px; color: var(--c-warn); --md-icon-size: 18px; }
+.storage-msg:empty { display: none; }
+
+/* ---------- steps ---------- */
+/* Steps are labs md-elevated-card, flat and square (Cassette "cells"): a 2px divider-colour frame
+   (outline, so it paints over the card's own background); Changed = warning-colour frame; locked =
+   hatched (Cassette "stripes" cell: the card goes transparent so the host's hatch shows through). */
+.step {
+  --card-bg: var(--md-sys-color-surface-container-low);
+  --md-elevated-card-container-color: var(--card-bg);
+  --md-elevated-card-container-elevation: 0;
+  outline: 2px solid var(--c-line-2); outline-offset: -2px;
+  /* Corner cut, bottom-left, nested round the step-number block's own cut: the block's outer edge is
+     --avatar-gap (12px header padding + 3px inside its 48px wrap) from the card's left and bottom edges (a
+     collapsed card is its 72px header, the 42px block centred in it). Two 45° lines that far apart on both
+     axes are 2 × gap / √2 apart; to stand off by the gap itself, the card's cut is the block's plus
+     gap × (2 − √2). Taller headers (a result on its own row, on phones) keep the block centred, so there the
+     bottom gap is larger. */
+  --avatar-cut: 8px; --avatar-gap: 15px;
+  --cut: calc(var(--avatar-cut) + var(--avatar-gap) * 0.5858); --cut-w: var(--b2, 2px); --cut-line: var(--c-line-2);
+}
+.step[data-status="active"]  { --card-bg: var(--md-sys-color-surface-container); }
+.step[data-status="changed"] { outline-color: var(--c-warn); --cut-line: var(--c-warn); }
+.step[data-status="locked"] {
+  --md-elevated-card-container-color: transparent;
+  background: repeating-linear-gradient(135deg, var(--c-panel) 0 9px, var(--c-stripe) 9px 11px);
+}
+#steps > .step.open, #steps > .step.parked { outline-color: transparent; } /* the slot's double frame is the open (or parked locked) step's border */
+.step-head { display: flex; align-items: center; gap: 12px; padding: 12px 4px 12px 12px; min-height: 72px; }
+.avatar-wrap { position: relative; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+/* md-badge draws its dot ~6px right of its zero-size host, so the host sits left of the target spot. */
+.avatar-wrap md-badge { position: absolute; top: 0; right: 10px; }
+/* Step-number block (Cassette): two digits; the bar on its bottom edge = share of required inputs filled. */
+.avatar {
+  position: relative; width: 42px; height: 42px; display: grid; place-items: center; flex: none;
+  border: 2px solid var(--c-line-2); color: var(--c-dim); font: 400 20px/1 var(--md-ref-typeface-brand);
+  --cut: var(--avatar-cut); --cut-w: var(--b2, 2px); --cut-line: var(--c-line-2); /* clipped bottom-left, nested in the card's cut (.step); the line follows the border colour */
+  transition: background-color var(--x-dur-medium) var(--x-ease), color var(--x-dur-medium) var(--x-ease);
+}
+.avatar-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+.avatar-prog i { display: block; height: 100%; width: 0; background: var(--c-frame); transition: width var(--x-dur-medium) var(--x-ease); }
+.step[data-status="active"]  .avatar { background: var(--c-frame); border-color: var(--c-frame); color: var(--c-on-frame); --cut-line: var(--c-frame); }
+.step[data-status="active"]  .avatar-prog i { background: var(--c-on-frame); }
+.step[data-status="done"]    .avatar,
+.step[data-status="changed"] .avatar { border-color: var(--c-done); color: var(--c-done); --cut-line: var(--c-done); }
+.step[data-status="done"]    .avatar-prog, .step[data-status="changed"] .avatar-prog,
+.step[data-status="skipped"] .avatar-prog { display: none; }
+.step[data-status="changed"] .avatar { border-color: var(--c-warn); color: var(--c-warn); --cut-line: var(--c-warn); }
+.step[data-status="skipped"] .avatar { background: repeating-linear-gradient(45deg, transparent 0 3px, var(--c-line-2) 3px 5px); }
+.step-titles { flex: 1; min-width: 0; }
+.step-titles .overline { color: var(--md-sys-color-on-surface-variant); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.step[data-status="locked"] .step-head > :not(md-checkbox) { opacity: .5; }
+.step md-checkbox { margin: 0 4px; }
+
+/* Status chips: non-interactive labels. Material Web chips are all interactive (and labs badge is a
+   count dot), so these stay custom. Cassette style: an LED "beacon" square + uppercase label. The LED
+   colour always comes with the text label (accessibility rule). Changed blinks during its 5 s window
+   (Cassette's critical beacon); Skipped is hatched. */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 4px; white-space: nowrap;
+  color: var(--md-sys-color-on-surface-variant); --md-icon-size: 18px;
+}
+.status-chip { gap: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+.status-chip md-icon { display: none; }
+.status-chip::before {
+  content: ''; width: 10px; height: 10px; flex: none; background: var(--c-off);
+  border: 2px solid var(--c-off-line); outline: 1px solid var(--c-line-2); outline-offset: 1px;
+}
+.step[data-status="active"]  .status-chip { color: var(--c-frame-text); }
+.step[data-status="active"]  .status-chip::before { background: var(--c-frame); border-color: color-mix(in srgb, var(--c-frame) 40%, black); }
+.step[data-status="done"]    .status-chip::before { background: var(--c-done); border-color: color-mix(in srgb, var(--c-done) 40%, black); }
+.step[data-status="changed"] .status-chip { color: var(--c-warn); }
+.step[data-status="changed"] .status-chip::before { background: var(--c-warn); border-color: color-mix(in srgb, var(--c-warn) 40%, black); animation: beacon-blink 1s steps(1) infinite; }
+.step[data-status="skipped"] .status-chip::before { background: repeating-linear-gradient(45deg, var(--c-line) 0 2px, transparent 2px 5px); }
+@keyframes beacon-blink { 50% { background: var(--c-off); } }
+.edited { color: var(--c-warn); }
+
+.body { padding: 0 16px 16px 72px; }
+.step md-checkbox + .menu-anchor { margin-left: -8px; }
+.help { margin-bottom: 16px; color: var(--md-sys-color-on-surface-variant); }
+md-outlined-segmented-button-set { margin-bottom: 16px; max-width: 100%; }
+.links { margin-bottom: 12px; }
+.suggest { display: grid; gap: 8px; margin-top: 12px; }
+.suggest-row { display: grid; gap: 6px; }
+.suggest-label, .suggest-hint { color: var(--md-sys-color-on-surface-variant); }
+.notes { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.notes li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px 10px 12px; --md-icon-size: 20px; border-left: 4px solid var(--c-line-2); }
+.notes li.warn { background: var(--c-warn-container); color: var(--c-on-warn-container); border-left-color: var(--c-warn); }
+.notes li.tip { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); }
+
+.inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px 16px; align-items: start; }
+.inputs md-outlined-text-field { width: 100%; }
+/* The reading a step waits for (`expect` inputs): outlined in the action colour ("what you press") whether or
+   not it has focus, so it still stands out after a click elsewhere in the panel. Focus draws over it as usual
+   (thicker, in the frame colour); a warning or error outline wins (the rules below). */
+md-outlined-text-field.expect {
+  --md-outlined-text-field-outline-color: var(--c-btn);
+  --md-outlined-text-field-hover-outline-color: var(--c-btn);
+  --md-outlined-text-field-outline-width: 2px;
+  --md-outlined-text-field-hover-outline-width: 2px;
+  --md-outlined-text-field-label-text-color: var(--c-btn);
+  --md-outlined-text-field-hover-label-text-color: var(--c-btn);
+}
+md-outlined-text-field.warn {
+  --md-outlined-text-field-outline-color: var(--c-warn);
+  --md-outlined-text-field-hover-outline-color: var(--c-warn);
+  --md-outlined-text-field-supporting-text-color: var(--c-warn);
+  --md-outlined-text-field-hover-supporting-text-color: var(--c-warn);
+  --md-outlined-text-field-focus-supporting-text-color: var(--c-warn);
+}
+/* Result = instrument readout: framed, big Share Tech Mono digits. */
+.result {
+  position: relative; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-top: 16px;
+  background: var(--c-lowest); border: 2px solid var(--c-line); padding: 12px 12px 12px 16px; /* square: no corner cut */
+}
+/* Calculated steps: a calculator cell rests on the readout's top-left edge (calcCell in app.js), so the
+   readout leaves room above it for the cell. Its panel shows on hover (mouse) or keyboard focus, or pinned
+   open by a click (.open); the cell fills while it shows. Esc hides a focus-shown panel until the cell is
+   left (.hush).
+   Motion = the hung-cell slide used by the celebration message and the slot labels: the panel slides down
+   out from behind the line it hangs from (the readout's top edge, under the cell), --x-lens with the
+   emphasized-decelerate ease, and back up behind it on close, 320ms ease-in. translateY(-100%) and the
+   clip-path's top inset (100%) move together, so the panel is cut exactly at that line all the way; the
+   other insets reach out 30px so its shadow isn't clipped. Visibility flips after the slide-out, so a
+   hidden panel takes no hover or clicks. Reduced motion: instant (global rule). */
+.result.calc-assisted { margin-top: 44px; }
+.calc { --cell-line: var(--c-line); }
+.calc-pop {
+  position: absolute; left: 0; top: calc(100% - 2px); z-index: 3;
+  width: max-content; max-width: min(520px, calc(100vw - 72px));
+  background: var(--c-highest); border: 2px solid var(--c-frame); padding: 10px 14px 12px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+  visibility: hidden; transform: translateY(-100%); clip-path: inset(100% -30px -30px -30px);
+  transition: transform 320ms cubic-bezier(0.4, 0, 1, 1), clip-path 320ms cubic-bezier(0.4, 0, 1, 1), visibility 0s 320ms;
+}
+.calc.open .calc-pop, .calc:not(.hush):has(.calc-btn:focus-visible) .calc-pop {
+  visibility: visible; transform: none; clip-path: inset(0 -30px -30px -30px);
+  transition: transform var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1), clip-path var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1), visibility 0s;
+}
+.calc.open .calc-btn, .calc:not(.hush):has(.calc-btn:focus-visible) .calc-btn {
+  background: var(--c-frame); border-color: var(--c-frame); color: var(--c-on-frame); --cut-line: var(--c-frame);
+  --md-ripple-hover-color: var(--c-on-frame); --md-ripple-pressed-color: var(--c-on-frame);
+}
+@media (hover: hover) {
+  .calc:hover .calc-pop {
+    visibility: visible; transform: none; clip-path: inset(0 -30px -30px -30px);
+    transition: transform var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1), clip-path var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1), visibility 0s;
+  }
+  .calc:hover .calc-btn { background: var(--c-frame); border-color: var(--c-frame); color: var(--c-on-frame); --cut-line: var(--c-frame); --md-ripple-hover-color: var(--c-on-frame); }
+}
+.calc-title {
+  color: var(--c-frame-text); font: 500 10.5px/1.4 var(--md-ref-typeface-plain); letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.calc-line { color: var(--c-text); font: 400 13px/1.6 var(--md-ref-typeface-plain); white-space: normal; }
+.result .label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; }
+.result .out { font-family: var(--md-ref-typeface-brand); font-size: 32px; line-height: 36px; letter-spacing: 0.04em; }
+.result .label { color: var(--md-sys-color-on-surface-variant); }
+.result .value { display: flex; align-items: baseline; gap: 6px; }
+.out { font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); min-width: 3ch; }
+.out.pending { color: var(--md-sys-color-on-surface-variant); }
+.unit-out { color: var(--md-sys-color-on-surface-variant); }
+.result-notes { flex-basis: 100%; display: flex; gap: 16px; flex-wrap: wrap; }
+.result-notes:not(:has(:not(:empty))) { display: none; }
+.note { color: var(--c-warn); }
+.stale { color: var(--md-sys-color-tertiary); }
+
+.actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+
+/* Setup step: one-line confirm prompt above the actions. */
+.confirm-note { margin: 16px 0 0; color: var(--md-sys-color-on-surface); }
+
+/* Optional-step results: extra values (each copyable) and a G-code / model snippet */
+.extras { display: grid; gap: 4px; margin-top: 8px; }
+.extra {
+  display: flex; align-items: center; gap: 12px; padding: 4px 4px 4px 16px;
+  background: var(--md-sys-color-surface-container-high); border-left: 3px solid var(--c-line-2);
+}
+.extra .label { color: var(--md-sys-color-on-surface-variant); min-width: 140px; }
+.extra md-icon-button { margin-left: auto; }
+.snippet { margin-top: 8px; background: var(--md-sys-color-surface-container-lowest); border: 1px solid var(--c-line-2); padding: 8px 8px 12px 16px; } /* square: no corner cut */
+.snippet-head { display: flex; align-items: center; gap: 8px; color: var(--md-sys-color-on-surface-variant); --md-icon-size: 18px; }
+.snippet-text { margin: 4px 0 0; font: 400 13px/20px var(--x-mono); color: var(--md-sys-color-on-surface); white-space: pre-wrap; overflow-wrap: anywhere; }
+.inputs .text-input { grid-column: 1 / -1; --md-outlined-text-field-input-text-font: var(--x-mono); --md-outlined-text-field-input-text-size: 13px; }
+
+/* change log: details + md-ripple/md-focus-ring on the summary, md-list for entries */
+details.log { margin-top: 8px; }
+details.log summary {
+  position: relative; list-style: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  color: var(--md-sys-color-on-surface-variant); height: 40px; padding: 0 12px; margin-left: -12px;
+  outline: none; --md-icon-size: 18px; --md-focus-ring-shape: 0;
+}
+details.log summary::-webkit-details-marker { display: none; }
+details.log summary .chev { transition: transform var(--x-dur-short) var(--x-ease); }
+details.log[open] summary .chev { transform: rotate(180deg); }
+details.log md-list { padding: 0; --md-list-item-top-space: 6px; --md-list-item-bottom-space: 6px; --md-list-item-one-line-container-height: 40px; --md-list-item-two-line-container-height: 56px; --md-list-item-leading-space: 16px; }
+
+/* ---------- summary ---------- */
+.summary h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.summary-text {
+  margin: 0; padding: 16px; background: var(--md-sys-color-surface-container-lowest); border: 1px solid var(--c-line-2);
+  font: 400 13px/20px var(--x-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--md-sys-color-on-surface);
+}
+.summary md-divider { margin: 16px 0 8px; }
+.switch-row { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface); }
+
+/* ---------- dialogs ---------- */
+.wide-dialog { --md-dialog-container-max-inline-size: min(640px, calc(100vw - 48px)); width: min(640px, calc(100vw - 48px)); }
+.dialog-content { display: grid; gap: 16px; }
+.json-field { width: 100%; --md-outlined-text-field-input-text-font: var(--x-mono); --md-outlined-text-field-input-text-size: 12px; }
+.help-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+kbd {
+  font: inherit; font-size: 0.9em; padding: 0 6px;
+  border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface-container-highest);
+}
+.help-dialog .switch-row { justify-content: space-between; margin-top: 8px; }
+.library { --md-list-item-leading-space: 8px; --md-list-item-trailing-space: 4px; padding: 0; }
+.library .ring { position: relative; width: 40px; height: 40px; display: grid; place-items: center; }
+.library .ring md-circular-progress { position: absolute; inset: 0; --md-circular-progress-size: 40px; }
+.library .ring-text { color: var(--md-sys-color-on-surface-variant); }
+.library .current-tag { margin-left: 8px; color: var(--md-sys-color-primary); }
+.row-actions { display: flex; }
+
+md-menu-item { min-width: 200px; }
+
+/* ---------- snackbar (not in Material Web; custom per M3 spec, with md-elevation) ---------- */
+.snackbar {
+  position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  min-height: 48px; display: flex; align-items: center; padding: 14px 16px; max-width: min(560px, calc(100vw - 32px));
+  background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface);
+  outline: 2px solid var(--c-frame); outline-offset: 2px; --md-elevation-level: 3;
+  transition: opacity var(--x-dur-short) var(--x-ease), transform var(--x-dur-medium) var(--x-ease-decel); z-index: 10;
+}
+.snackbar.show { opacity: 1; transform: translate(-50%, 0); }
+/* Celebration message: a filled cell hanging from the filament panel's bottom-left edge (.hang.bl in
+   #session; its top border lands on the panel's bottom line). The group clips at that line, so the cell slides
+   down out from behind it (the slot labels' drop: 584ms emphasized decelerate) and back up behind it (their
+   exit curve, a bit longer). Phones drop "Calibration" so it clears the tag cells hanging bottom-right. */
+#cele-msg { overflow: clip; pointer-events: none; }
+#cele-msg .cele-cells { display: flex; transform: translateY(-100%); transition: transform 320ms cubic-bezier(0.4, 0, 1, 1); }
+#cele-msg.show .cele-cells { transform: none; transition: transform var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1); }
+#cele-msg .cell { --cell-line: var(--c-frame); }
+#cele-msg .cele-short { display: none; }
+/* Crowded (the tags would overlap the message): the tag cells retract behind the panel's line meanwhile. */
+#session.cele-clip .fil-tags { overflow: clip; }
+#session.cele-clip .fil-tags > * { transition: transform var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1); }
+#session.cele-crowded .fil-tags > * { transform: translateY(-100%); transition: transform 320ms cubic-bezier(0.4, 0, 1, 1); }
+@media (max-width: 600px) { #cele-msg .cele-long { display: none; } #cele-msg .cele-short { display: inline; } }
+
+/* ---------- Rolodex "tank tread": one open step at the center, the rest linked and receding ----------
+   Not a Material Web component: custom motion layered on md-elevated-card. layoutTread() (app.js)
+   positions every card absolutely with translate3d + rotateX (origin = top edge) so each collapsed
+   card hangs off the edge of its neighbour, and sets perspective-origin to the open card's centre
+   (single-point perspective). A short perspective distance exaggerates the recession. */
+#steps {
+  position: absolute; top: 0; left: 16px; right: 16px; perspective: 520px;
+  height: 100%;
+  z-index: 1; /* above #focus-frame: perspective makes #steps its own stacking context, so the open
+                 card's z-index can't lift it over a sibling. The frame must paint underneath. */
+}
+/* Fixed centre slot for the open step: it never moves, it only resizes (top + height animate together,
+   so it stays centred). It's decoration only (frame, shadow, background); the open card stays in #steps
+   and is positioned/clipped over it in sync (see layoutTread). */
+#focus-frame {
+  position: absolute; left: 16px; right: 16px; top: 50%; height: 0; z-index: 0; pointer-events: none; /* under #steps (z 1) */
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container); /* = the open card's colour, shows if the card is shorter mid-resize */
+  /* Exterior double-line frame: bold line, gap, fine line, drawn as stacked outer rings so it follows
+     the corners and sits outside the content. --frame-color = the palette's frame colour (Cassette window). */
+  --frame-color: var(--c-frame);
+  --frame-bold: 3px; --frame-gap: 3px; --frame-fine: 1px;
+  box-shadow:
+    0 0 0 var(--frame-bold) var(--frame-color),
+    0 0 0 calc(var(--frame-bold) + var(--frame-gap)) var(--md-sys-color-background),
+    0 0 0 calc(var(--frame-bold) + var(--frame-gap) + var(--frame-fine)) var(--frame-color),
+    0 4px 14px 4px rgb(0 0 0 / .45); /* elevation, outside the frame */
+}
+#tread-stage.tread-ready #focus-frame { transition: top var(--x-flip) var(--x-ease), height var(--x-flip) var(--x-ease); }
+#steps > .step {
+  position: absolute; top: 0; left: 0; right: 0; margin: 0;
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+  /* depth shading: links further round the tread get darker */
+  /* depth shading (darker further round the tread): set inline by layoutTread() as a plain filter */
+}
+#tread-stage.tread-ready #steps > .step {
+  transition: transform var(--x-flip) var(--x-ease), filter var(--x-flip) var(--x-ease), clip-path var(--x-flip) var(--x-ease);
+}
+/* The open card sits over the slot: same colour as the slot, no own shadow (the slot has it), no depth shading. */
+/* (The open card keeps its own colour; no custom properties are toggled on open, which would force a
+   style recalc of everything inside the card.) */
+
+/* tread input feedback: touch drag moves #steps via `translate` (set inline); on release it springs back.
+   Turning past either end plays a short bump. */
+#steps.tread-release { transition: translate 160ms var(--x-ease-decel); }
+#steps.bump-next { animation: tread-bump-next 160ms var(--x-ease); }
+#steps.bump-prev { animation: tread-bump-prev 160ms var(--x-ease); }
+@keyframes tread-bump-next { 40% { translate: 0 -12px; } }
+@keyframes tread-bump-prev { 40% { translate: 0 12px; } }
+/* Celebration (app.js startCelebration): run = the focus frame hops down the steps (fast 240ms flips,
+   < CELE.runStepMs) while the slot slides to the bottom; unroll (retract + feed) = driven frame by frame
+   in JS (no transition) while the frame fades; settle = the sheet slides to the final list (= CELE.settleMs), then
+   tread-lock bounces it into place (= CELE.lockMs); then the headers light up like bulbs (.lit = the
+   collapsed header's hover overlay). The slot label cells stay hidden throughout. */
+#tread-stage.cele #slot-labels { visibility: hidden; }
+#tread-stage.tread-ready.cele-run #steps > .step {
+  transition: transform 240ms var(--x-ease), filter 240ms var(--x-ease), clip-path 240ms var(--x-ease);
+}
+#tread-stage.tread-ready.cele-run #focus-frame { transition: top 240ms var(--x-ease), height 240ms var(--x-ease); }
+#tread-stage.tread-ready.cele-unroll #focus-frame { opacity: 0; transition: opacity 300ms ease-out; }
+#tread-stage.tread-ready.cele-settle #steps > .step {
+  transition: transform 480ms var(--x-ease), filter 480ms var(--x-ease);
+}
+#steps.cele-lock { animation: tread-lock 400ms ease-in-out; }
+@keyframes tread-lock { 0% { translate: 0 0; } 28% { translate: 0 7px; } 55% { translate: 0 -3px; } 78% { translate: 0 1px; } 100% { translate: 0 0; } }
+
+/* open/close is instant (the tread motion is the animation); the opened content racks into focus */
+.step.open { max-height: var(--stage-h, none); }
+.body-clip { display: none; } /* (keeping collapsed bodies laid out was measured slower overall) */
+.step.open .body-clip { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+/* Incoming step during the fade-out: its content is laid out off to the side, invisible, so the switch
+   reuses that layout instead of building it in the switch frame (see flipTo). */
+.step.prelayout:not(.open) .body-clip {
+  display: flex; flex-direction: column; position: absolute; top: 0; left: 0; right: 0;
+  max-height: var(--stage-h, none); opacity: 0; z-index: -1;
+  /* opacity, not visibility: visibility is inherited, so revealing it at the switch would restyle every
+     element in the step (the cost this is here to avoid) */
+}
+.step.open .body-clip > .body {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; /* tall steps scroll inside the card */
+  scrollbar-width: thin; scrollbar-color: var(--md-sys-color-outline-variant) transparent;
+}
+/* Step switch transition (the class names keep an older "lens" name): the panel in the slot
+   fades out (lens-out, --x-lens-out), the tread switches, and the new panel's content fades in (lens-in,
+   --x-lens) while the slot resizes. Applied to the head and body so the slot frame/background stay put. */
+#steps > .step.open.lens-in > .step-head,
+#steps > .step.open.lens-in > .body-clip {
+  animation: content-fade-in var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1) both;
+  will-change: opacity;
+}
+#steps > .step.open.lens-out > .step-head,
+#steps > .step.open.lens-out > .body-clip {
+  animation: content-fade-out var(--x-lens-out, 216ms) cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: opacity;
+}
+@keyframes content-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes content-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #steps > .step.open.lens-in > .step-head,
+  #steps > .step.open.lens-in > .body-clip { animation: lens-fade 110ms linear both; }
+  #steps > .step.open.lens-out > .step-head,
+  #steps > .step.open.lens-out > .body-clip { animation: none; }
+  @keyframes lens-fade { from { opacity: 0; } }
+}
+.step:not(.open) .body { padding-bottom: 0; }
+
+/* collapsed header = a button that flips to the step */
+.step-head { border-radius: inherit; position: relative; flex-shrink: 0; } /* never squeezed by the capped open card: its body scrolls instead */
+.step-head.flippable { cursor: pointer; }
+.step-head.flippable:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); }
+.step-head.lit, .step-head.lit.flippable:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 16%, transparent); } /* celebration bulb: the hover overlay, doubled so it reads as a light */
+/* The keyboard button is the title block (.step-titles); the ring is drawn around the whole header. */
+.step-titles:focus-visible { outline: none; }
+.step-head:has(> .step-titles:focus-visible) { outline: 2px solid var(--md-sys-color-secondary); outline-offset: -2px; }
+.step[data-status="locked"] .step-head { cursor: default; }
+.head-result { color: var(--md-sys-color-on-surface); font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--md-ref-typeface-brand); font-size: 18px; }
+.head-result:empty { display: none; }
+/* labelled values (Setup): dim short key + value, e.g. LH 0.2 · 1ST 20 · OUT 25 */
+.head-result.parts { display: inline-flex; gap: 12px; }
+.head-result .kv { display: inline-flex; align-items: baseline; gap: 4px; }
+.head-result .k { font-family: var(--x-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--md-sys-color-on-surface-variant); }
+/* Dot leader on collapsed headers that show a result: TITLE ........ 12.33 MM³/S */
+.head-leader { display: none; }
+.step:not(.open) .head-leader:has(+ .head-result:not(:empty)) {
+  display: block; flex: 1 1 24px; min-width: 16px; align-self: center; margin-top: 14px;
+  border-bottom: 2px dotted var(--c-line); opacity: 0.7;
+}
+.step:not(.open) .step-head:has(.head-result:not(:empty)) > .step-titles { flex: 0 1 auto; }
+.step-titles h2 { text-transform: uppercase; letter-spacing: 0.04em; }
+.step-titles .overline { text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* ---------- Cassette details on Material Web components ---------- */
+/* Buttons: uppercase labels; filled buttons get the cut bottom-right corner (the original of the corner
+   cuts above; written out here since a button has no border to carry round the cut). The clip extends 6px
+   past the other three edges so md-focus-ring (drawn outside the button) stays visible there. */
+md-filled-button, md-filled-tonal-button, md-text-button { text-transform: uppercase; }
+md-filled-button, md-filled-tonal-button {
+  clip-path: polygon(-6px -6px, calc(100% + 6px) -6px, calc(100% + 6px) calc(100% - var(--x-cut) - 6px),
+    calc(100% - var(--x-cut) - 6px) calc(100% + 6px), -6px calc(100% + 6px));
+}
+md-dialog { --md-dialog-headline-font: var(--md-ref-typeface-brand); text-transform: none; }
+md-dialog [slot="headline"] { text-transform: uppercase; letter-spacing: 0.04em; }
+md-assist-chip, md-suggestion-chip, md-input-chip { text-transform: uppercase; }
+
+/* Header colour-scheme toggle (Ember | Phosphor) + help: cells resting on the window's top-right edge
+   (.cell.tall), the current palette filled. */
+.palette-toggle { display: flex; }
+.palette-toggle + .cell { margin-left: -2px; }
+.pt-btn { gap: 8px; }
+.pt-swatch { width: 12px; height: 12px; flex: none; outline: 1px solid rgb(0 0 0 / .5); }
+.pt-btn[aria-pressed="true"] .pt-swatch { outline: 0; box-shadow: 0 0 0 1.5px var(--c-on-frame); }
+/* literal colours on purpose: each swatch previews its own palette (frame / action), whichever is active */
+.pt-btn[data-palette-id="ember"] .pt-swatch { background: linear-gradient(135deg, #d74525 50%, #f2b33d 50%); }
+.pt-btn[data-palette-id="phosphor"] .pt-swatch { background: linear-gradient(135deg, #81d109 50%, #5ec4d6 50%); }
+
+/* ---------- slot labels ----------
+   Cells mounted on the fixed slot (#slot-labels follows #focus-frame's top/height), never on a card, so
+   the flip is untouched. They sit on the slot's outer fine line (the ring reaches 7px out: 3 + 3 + 1), in
+   the frame colour: top-left rests on it, bottom-right hangs from it. FOCUS_GAP (app.js) leaves room. */
+#slot-labels { position: absolute; left: 16px; right: 16px; top: 50%; height: 0; z-index: 2; pointer-events: none; }
+#tread-stage.tread-ready #slot-labels { transition: top var(--x-flip) var(--x-ease), height var(--x-flip) var(--x-ease); }
+/* The cell's inner edge sits on the inner edge of the outer fine line (6px out) and its side is flush with that
+   line's outer edge (7px out), so it never spills into the gap between the two lines. overflow: clip = the
+   edge the cells slide out from behind (see the slide animations below). */
+#slot-labels .hang { overflow: clip; }
+#slot-labels .hang.tl { left: -7px; bottom: calc(100% + 6px); max-width: calc(100% + 14px); }
+#slot-labels .hang.br { right: -7px; top: calc(100% + 6px); }
+#slot-labels .cell { height: 24px; padding: 0 9px; --cell-line: var(--c-frame); }
+#slot-labels .slot-title { display: block; min-width: 0; flex: 0 1 auto; line-height: 20px; overflow: hidden; text-overflow: ellipsis; }
+#slot-labels .slot-value { font: 400 15px/1 var(--md-ref-typeface-brand); letter-spacing: 0.04em; text-transform: none; }
+#slot-labels .slot-copy { pointer-events: auto; }
+/* They change with the panel, sliding rather than fading: on the way out the top cells sink and the
+   bottom cells rise back behind the slot (during the panel's fade-out), the text swaps at the switch, then
+   the top cells slide up and the bottom cells slide down out from behind it (with the panel's fade-in). */
+#slot-labels.lens-in .hang.tl > * { animation: slot-rise var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1) both; }
+#slot-labels.lens-in .hang.br > * { animation: slot-drop var(--x-lens, 584ms) cubic-bezier(0.2, 0, 0, 1) both; }
+#slot-labels.lens-out .hang.tl > * { animation: slot-sink var(--x-lens-out, 216ms) cubic-bezier(0.4, 0, 1, 1) forwards; }
+#slot-labels.lens-out .hang.br > * { animation: slot-lift var(--x-lens-out, 216ms) cubic-bezier(0.4, 0, 1, 1) forwards; }
+@keyframes slot-rise { from { transform: translateY(100%); } }
+@keyframes slot-drop { from { transform: translateY(-100%); } }
+@keyframes slot-sink { to { transform: translateY(100%); } }
+@keyframes slot-lift { to { transform: translateY(-100%); } }
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  /* phones: every pixel above the tread counts (static page) */
+  .top-bar { margin: 30px 0 50px; padding: 10px 12px; }
+  .pt-label { display: none; } /* phones: swatches only (each button keeps its aria-label) */
+  .pt-btn { padding: 0 9px; }
+  .sub-long { display: none; } /* "// calibration checklist" */
+  /* uppercase monospace is wide: let the title take two lines instead of truncating */
+  .brand-title { white-space: normal; text-wrap: balance; line-height: 1.05; font-size: calc(var(--brand-size) * 0.72); }
+  /* the hung tabs and the filament's top-right cells share the band between the two frames: keep them apart */
+  #tabs .cell.tall { padding: 0 8px; font-size: 10.5px; letter-spacing: 0.08em; gap: 5px; }
+  /* filament bar: same corners, shorter labels */
+  .session { padding: 10px 2px 12px 12px; }
+  .fil-name { font-size: 22px; height: 36px; }
+  .fil-row { gap: 4px; }
+  .fil-pick .pick-k { display: none; }
+  .fil-top .save-meta { margin-right: 6px; gap: 5px; letter-spacing: 0.06em; }
+  .fil-pick { padding: 0 7px; }
+  .session-icons md-icon-button { --md-icon-button-state-layer-width: 36px; width: 36px; }
+  /* open step on phones: the status beacon gets its own row under the title (the uppercase mono title
+     needs the width); it lines up with the title text (avatar 48px + 12px gap) */
+  .step.open .step-head { flex-wrap: wrap; row-gap: 0; }
+  .step.open .status-chip { order: 10; flex-basis: 100%; padding-left: 60px; margin-top: -6px; }
+  .step-titles h2 { letter-spacing: 0.02em; }
+  .body { padding-left: 16px; }
+  .step-head { gap: 12px; }
+  .step-head .edited .txt { display: none; }
+  /* collapsed headers on phones: one-line titles, compact result, no Edited chip */
+  .step:not(.open) .step-titles h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .step:not(.open) .head-result { font-size: 14px; }
+  /* long results (Setup's five values, input shaping) get their own row under the title instead of
+     squeezing it to a sliver */
+  .step:not(.open) .step-head:has(> .head-result.wide) { flex-wrap: wrap; row-gap: 0; }
+  .step:not(.open) .head-result.wide { order: 10; flex-basis: 100%; padding-left: 60px; margin-top: -8px; overflow: hidden; text-overflow: ellipsis; }
+  .step:not(.open) .head-result.parts { gap: 10px; }
+  .step:not(.open) .head-leader:has(+ .head-result.wide) { display: none; }
+  .step:not(.open) .step-head:has(> .head-result.wide) > .step-titles { flex: 1 1 0; }
+  .step:not(.open) .edited,
+  .step:not(.open) .status-chip,
+  .step:not(.open) .head-copy { display: none !important; } /* room for the title; Copy stays in the ⋮ menu */
+}
+/* ---------- phone chrome: header + filament panel folded into one bar ----------
+   app.js sets data-chrome on <html> on phones only ("min" = folded, "open"), and kb-up while the on-screen
+   keyboard is up for a step's field. The folded bar is a plain window (2px line, square: its bottom line is
+   the progress gauge, so no cut there): logo tile, the name as the one datum, the done count, a chevron.
+   The whole bar is the button that opens the header and panel. */
+html[data-chrome="min"] :is(.page > .top-bar, #session) { display: none; }
+html.kb-up :is(.page > .top-bar, #session, #mini-bar) { display: none !important; }
+html[data-chrome="open"] :is(.page > .top-bar, #session),
+.mini-bar { animation: chrome-in 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+@keyframes chrome-in { from { opacity: 0; transform: translateY(-6px); } }
+.mini-bar {
+  position: relative; flex: none; margin: 0 0 14px; border: 2px solid var(--c-line);
+  background: var(--md-sys-color-surface-container-low); --cell-line: var(--c-line);
+}
+.mini-bar::after { /* the gauge: done share of the bottom line, in the frame colour */
+  content: ''; position: absolute; left: -2px; bottom: -2px; height: 2px; pointer-events: none;
+  width: calc((100% + 4px) * var(--done, 0)); background: var(--c-frame);
+}
+.mini-open {
+  appearance: none; position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 48px;
+  margin: 0; padding: 0 8px; border: 0; background: none; color: var(--c-text); cursor: pointer; text-align: left;
+  outline: none; --md-focus-ring-shape: 0; --md-icon-size: 22px;
+}
+.mini-open .logo {
+  width: 32px; height: 32px; flex: none; display: grid; place-items: center;
+  background: var(--c-frame); color: var(--c-on-frame); --md-icon-size: 20px;
+}
+.mini-name {
+  flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 400 20px/1 var(--md-ref-typeface-brand); letter-spacing: 0.04em; text-transform: uppercase;
+}
+.mini-count { flex: none; font: 400 15px/1 var(--md-ref-typeface-brand); letter-spacing: 0.06em; color: var(--c-dim); }
+.mini-open > md-icon { color: var(--c-btn); flex: none; }
+
+/* Reduced motion (an OS setting): no transitions or animations anywhere; the JS also skips tilt and flips. */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Help dialog keyboard list: key cells | what they do. */
+.help-keys-title { margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-frame-text, var(--md-sys-color-secondary)); }
+.help-keys { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0 0 12px; align-items: baseline; }
+.help-keys dt { white-space: nowrap; }
+.help-keys dd { margin: 0; color: var(--md-sys-color-on-surface-variant); }

@@ -1,0 +1,28 @@
+# Pushing a version tag (for example: git tag v1.0.0 && git push origin v1.0.0) creates a GitHub
+# Release with calibration-companion.html attached, ready to download.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run the engine checks
+        run: node "HTML Utility Files/test.js"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" calibration-companion.html --title "Calibration Companion $GITHUB_REF_NAME" --generate-notes
