@@ -1,10 +1,18 @@
-# Pushing a version tag (for example: git tag v1.0.0 && git push origin v1.0.0) creates a GitHub
-# Release with calibration-companion.html attached, ready to download.
+# Attaches calibration-companion.html to a GitHub Release, ready to download.
+# - Push a version tag (git tag v1.0.0, then git push origin v1.0.0): creates the release for that tag.
+# - If the release already exists (made on GitHub's website first), the file is added to it instead.
+# - Actions > Release > Run workflow, with a tag: does the same for a tag that's already pushed, for
+#   example to attach the file to a release that was made without it.
 name: Release
 
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag of the release to attach the file to (for example v1.0.0)'
+        required: true
 
 permissions:
   contents: write
@@ -12,8 +20,12 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}   # the tagged version, also when run by hand
 
       - uses: actions/setup-node@v7
         with:
@@ -22,7 +34,12 @@ jobs:
       - name: Run the engine checks
         run: node "HTML Utility Files/test.js"
 
-      - name: Create the release
+      - name: Create the release, or add the file to it
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" calibration-companion.html --title "Calibration Companion $GITHUB_REF_NAME" --generate-notes
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" calibration-companion.html --clobber
+          else
+            gh release create "$TAG" calibration-companion.html --title "Calibration Companion $TAG" --generate-notes
+          fi
