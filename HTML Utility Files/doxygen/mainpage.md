@@ -96,3 +96,8 @@ Doxygen can't parse JavaScript, CSS or the HTML template, so the Doxyfile runs t
 doxygen/doxy-filter.js. The filter presents each one as C++ while keeping its line numbers; its own page
 explains the rules. Only the top level is documented: in app.js that is everything directly inside its
 wrapping function.
+
+These pages wear the page's own look: doxygen/cassette.css (the Doxyfile's HTML_EXTRA_STYLESHEET) restyles
+Doxygen's output in the Ember palette with square frames, and HTML_EXTRA_FILES copies in the same IBM Plex Mono
+and Share Tech Mono files the page embeds. Doxygen bakes its own colours into its stylesheets, so the file
+overrides them rule by rule, grouped by the part of the page they style.

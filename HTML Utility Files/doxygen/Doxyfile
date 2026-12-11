@@ -50,10 +50,17 @@ SORT_MEMBER_DOCS       = NO
 GENERATE_HTML          = YES
 GENERATE_LATEX         = NO
 GENERATE_TREEVIEW      = YES
-# Dark, tinted towards the page's Ember orange.
+# Dark, tinted towards the page's Ember orange (the base under cassette.css).
 HTML_COLORSTYLE        = DARK
 HTML_COLORSTYLE_HUE    = 14
 HTML_COLORSTYLE_SAT    = 90
+# The page's look: cassette.css restyles Doxygen's pages (Ember palette, square frames, the page's two
+# fonts); the fonts are the .woff2 files the page embeds, copied next to it.
+HTML_EXTRA_STYLESHEET  = cassette.css
+HTML_EXTRA_FILES       = ../assets/fonts/plex-mono-400.woff2 \
+                         ../assets/fonts/plex-mono-500.woff2 \
+                         ../assets/fonts/plex-mono-700.woff2 \
+                         ../assets/fonts/share-tech-mono.woff2
 
 # ---- messages ----
 QUIET                  = YES
