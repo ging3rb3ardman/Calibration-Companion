@@ -6,3 +6,4 @@ node_modules/
 docs/
 _site/
 HTML Utility Files/test-runner.html
+*.backup
