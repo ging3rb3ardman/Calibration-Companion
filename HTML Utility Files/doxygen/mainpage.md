@@ -90,6 +90,8 @@ I designed this in inspiration from a few areas of personal interest:
 - Mechs and their dashboards
 - Making tech fun and for the enjoyment of it
 
+The studies and maps saved along the way are on @ref design_notes.
+
 
 Frame-Break follows [cassette](https://github.com/fraawlen/cassette): labels "break out" of a panel by
 attaching to its frame line instead of floating inside it. When a panel holds more than one kind of

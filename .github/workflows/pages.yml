@@ -43,6 +43,7 @@ jobs:
         run: |
           export CC_REVISION="$(git describe --tags --abbrev=0 2>/dev/null || true)"
           doxygen Doxyfile
+          cp -r "../../Design & Development Notes" ../../docs/html/notes   # shown on the notes page
 
       - name: Assemble the site
         run: |

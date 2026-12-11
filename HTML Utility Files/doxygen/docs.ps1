@@ -34,4 +34,12 @@ try {
   & $doxygen Doxyfile
   if ($LASTEXITCODE -ne 0) { throw "Doxygen failed ($LASTEXITCODE)." }
 } finally { Pop-Location }
+
+# The design & development notes (shown on the docs page notes.md) go next to the docs, as they are.
+$notes = Join-Path $root 'Design & Development Notes'
+if (Test-Path $notes) {
+  $dest = Join-Path $root 'docs\html\notes'
+  if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
+  Copy-Item $notes $dest -Recurse
+}
 Write-Host "Docs: $(Join-Path $root 'docs\html\index.html')"

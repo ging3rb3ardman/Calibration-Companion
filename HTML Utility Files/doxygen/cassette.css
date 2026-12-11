@@ -234,3 +234,12 @@ span.fold.plus::before, span.fold.minus::before, span.fold.plus::after { backgro
   #projectname::before { width: 32px; height: 32px; background-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { h1, h2, h3, h4, h5, h6 { transition: none; } }
+
+/* ---------- design & development notes (notes.md) ---------- */
+/* Each note's own page sits in a 2px frame; the script on that page grows the frame to the page's height. */
+.note-frame { display: block; width: 100%; height: 80vh; margin: 4px 0 28px; border: 2px solid var(--c-line-2);
+  background: var(--c-bg); }
+.note-open a { display: inline-block; padding: 5px 10px; border: 2px solid var(--c-line-2); text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 12px; text-decoration: none; }
+.note-open a::after { content: " \2197"; }
+.note-open a:hover { background: var(--c-high); border-color: var(--c-line); }
