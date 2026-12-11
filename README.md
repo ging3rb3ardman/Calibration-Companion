@@ -72,3 +72,8 @@ References & credits page of the docs.
 
 Released under the [MIT License](LICENSE). The embedded components keep their own licences: Material Web
 and Material Symbols (Apache 2.0), Lit (BSD 3-Clause), IBM Plex Mono and Share Tech Mono (SIL OFL 1.1).
+
+## Support me
+
+If Calibration Companion saved you some filament (or some swearing), you can buy me a coffee on
+[Ko-fi](https://ko-fi.com/gingerbeardmanbuilds). Thank you!

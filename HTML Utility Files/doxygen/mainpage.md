@@ -17,6 +17,8 @@ my best and wanted to make these notes for those who want to understand the back
 "ticks".  This is a project I made for myself, but decided to share.  Feel free to iterate and fork off or
 whatever you lovely developers do. Enjoy!<br>- GingerBeardMan
 
+If you'd like to support my work, you can find me on [Ko-fi](https://ko-fi.com/gingerbeardmanbuilds).
+
 How it is built
 ---------------
 
