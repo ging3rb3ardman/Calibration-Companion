@@ -9,7 +9,9 @@ and it makes no network requests.
 
 **[Open the app](https://<your-user>.github.io/<this-repo>/)** · **[Documentation](https://<your-user>.github.io/<this-repo>/docs/)** · **[Download](../../releases/latest)**
 
-<!-- Add a screenshot here, for example: ![Calibration Companion](screenshot.png) -->
+<p align="center">
+  <img src="screenshots/checklist.png" width="640" alt="Calibration Companion: a filament named Polymaker PETG Black with three of six steps done. The open step, Max volumetric speed, shows its inputs and the calculated result, 11.9 mm³/s, with a Copy Setting button. The other steps are folded above and below it.">
+</p>
 
 ## Use it
 
@@ -27,6 +29,13 @@ What it covers, in the order of the current Orca wiki:
    shrinkage (with G-code for Klipper, Marlin and RepRapFirmware where it applies).
 
 Each filament keeps its own checklist, with tags, a change history and a copyable summary.
+
+The steps sit on a **tread**: the open step stays in a fixed frame in the middle, and the others fold
+away above and below it. Scroll, use Page Up / Page Down, or drag on a touch screen to turn it.
+
+<p align="center">
+  <img src="screenshots/tread.gif" width="560" alt="Animation: scrolling turns the tread. Each step slides into the centre frame and opens while the others fold away, first down to the optional steps, then back up to Setup.">
+</p>
 
 ### Where your data lives
 
