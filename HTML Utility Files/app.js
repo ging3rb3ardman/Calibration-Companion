@@ -356,7 +356,11 @@
     });
   }
 
-  /** The help dialog: how the checklist works, saving, moving around, and the keyboard keys. Shown once on the
+  /** The creator's Ko-fi page, linked at the end of the help dialog. */
+  const KOFI_URL = 'https://ko-fi.com/gingerbeardmanbuilds';
+
+  /** The help dialog: how the checklist works, saving, moving around, the keyboard keys, and a link to support
+   *  the creator on Ko-fi. Shown once on the
    *  first visit in a browser, and from the ? cell / the ? key. */
   function showHelp() {
     const sw = el('md-switch', { selected: prefs.showHelp, 'aria-label': 'Show step help text' });
@@ -384,7 +388,10 @@
           [['Ctrl', 'S'], 'save to file'],
           [['?'], 'this help'],
         ].flatMap(([keys, what]) => [el('dt', {}, ...keys.flatMap((k, i) => [i ? ' ' : '', el('kbd', {}, k)])), el('dd', {}, what)])),
-        el('label', { class: 'switch-row' }, el('span', {}, 'Show step help text'), sw)],
+        el('label', { class: 'switch-row' }, el('span', {}, 'Show step help text'), sw),
+        // Opens in a new tab (in the Android app, onLinkClick hands it to the phone's browser).
+        el('a', { class: 'help-support', href: KOFI_URL, target: '_blank', rel: 'noopener' },
+          icon('coffee', 'icon'), el('span', {}, 'Enjoying it? Support me on Ko-fi'), icon('open_in_new', 'icon'))],
       actions: [el('md-text-button', { onclick: e => e.target.closest('md-dialog').close() }, 'Got it')],
       onClosed: () => { prefs.introSeen = true; savePrefs(); },
     });
