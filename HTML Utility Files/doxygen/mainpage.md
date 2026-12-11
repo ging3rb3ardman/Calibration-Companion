@@ -32,6 +32,7 @@ How it is built
 | app.css | the look: cassette-futurism on Material Web, two dark colourways |
 | template.html | the page skeleton, the embedded save slot, and the credits |
 | material.entry.js | which Material Web components are bundled (`npm run bundle:material`) |
+| doxygen/ | these docs: the Doxyfile, an input filter for JS/CSS/HTML, this main page and the docs' stylesheet |
 
 The build also embeds the fonts as base64 and turns `assets/icons/*.svg` into the `ICONS` table that
 app.js's icon() reads.
@@ -47,15 +48,31 @@ How the pieces talk
 3. app.js turns user input into engine calls and then calls update(), the single render pipeline: carry
    values between steps, reveal the next step, render every view, save, auto-advance.
 
-Commands
---------
+Building, testing and publishing {#commands}
+--------------------------------
 
-| What | Command |
-|---|---|
-| Build the page | `powershell -ExecutionPolicy Bypass -File "HTML Utility Files\build.ps1"` |
-| Re-bundle Material Web, then build | `npm run build` |
-| Run the engine checks | `node "HTML Utility Files/test.js"` |
-| Generate these docs | double-click `Generate docs.bat` in the project folder (or run `HTML Utility Files\doxygen\docs.ps1`) |
+| What | Command | Needs |
+|---|---|---|
+| Build the page | `powershell -ExecutionPolicy Bypass -File "HTML Utility Files\build.ps1"` | PowerShell (Windows PowerShell 5.1 or PowerShell 7) |
+| Run the engine checks | `node "HTML Utility Files/test.js"` | Node.js |
+| Re-bundle Material Web, then build | `npm ci`, then `npm run build` | Node.js |
+| Generate these docs | double-click `Generate docs.bat` in the project folder (or run `HTML Utility Files\doxygen\docs.ps1`) | Doxygen 1.18, Node.js |
+
+- No Node? The build also writes `HTML Utility Files/test-runner.html`; open it in a browser to run the same
+  checks.
+- Re-bundling is only needed after changing material.entry.js or the npm dependencies; the bundle
+  (`HTML Utility Files/vendor/material-web.js`) is committed.
+- docs.ps1 finds Node and Doxygen on your PATH, or portable copies unzipped into `.tools\node` and
+  `.tools\doxygen` (git-ignored). The docs land in `docs/html/index.html`.
+
+**Publishing** (GitHub, for maintainers):
+
+- **GitHub Pages:** in the repository's Settings > Pages, set Source to "GitHub Actions". Every push to
+  `main` then runs the checks, builds these docs and publishes the page and the docs
+  (`.github/workflows/pages.yml`).
+- **Releases:** push a version tag (`git tag v1.0.0`, then `git push origin v1.0.0`) to create a GitHub
+  Release with calibration-companion.html attached (`.github/workflows/release.yml`). The tag also becomes
+  the version in these docs' header.
 
 Design Direction {#design_rules}
 --------------------------

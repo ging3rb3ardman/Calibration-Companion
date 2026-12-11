@@ -49,52 +49,20 @@ Everything stays on your device:
 
 ## Build from source
 
-`calibration-companion.html` is generated. Edit the sources in `HTML Utility Files/`, then rebuild:
+`calibration-companion.html` is built from the sources in `HTML Utility Files/`. Edit those, then run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "HTML Utility Files\build.ps1"
 ```
 
-That needs only PowerShell (Windows PowerShell 5.1 or PowerShell 7). It inlines the CSS, the Material Web
-bundle, the config, the engine and the app into `template.html`, and embeds the fonts and icons.
-
-| Task | Command | Needs |
-|---|---|---|
-| Build the page | `HTML Utility Files\build.ps1` | PowerShell |
-| Run the engine checks | `node "HTML Utility Files/test.js"` | Node.js |
-| Re-bundle Material Web, then build | `npm ci`, then `npm run build` | Node.js |
-| Generate the docs | `Generate docs.bat`, or `HTML Utility Files\doxygen\docs.ps1` | Doxygen 1.18, Node.js |
-
-- No Node? The build also writes `HTML Utility Files/test-runner.html`; open it in a browser to run the
-  same checks.
-- Re-bundling is only needed after changing `material.entry.js` or the npm dependencies; the bundle
-  (`HTML Utility Files/vendor/material-web.js`) is committed.
-- `docs.ps1` finds Node and Doxygen on your PATH, or portable copies unzipped into `.tools\node` and
-  `.tools\doxygen` (git-ignored). The docs land in `docs/html/index.html`.
-
-| Source | Role |
-|---|---|
-| `materials.config.js` | material speed table for the Setup step, and material detection |
-| `steps.config.js` | every calibration step as data: inputs, methods, formulas, warnings |
-| `engine.js` | state machine and maths, with no DOM, so `test.js` runs it under Node |
-| `app.js`, `app.css`, `template.html` | the interface |
-| `doxygen/` | the docs setup: `Doxyfile`, an input filter for JS/CSS/HTML, the main page |
+That needs only PowerShell. Tests, re-bundling, generating the docs and publishing are covered in the
+[documentation](https://ging3rb3ardman.github.io/Calibration-Companion/docs/index.html#commands).
 
 ## Documentation
 
-The developer docs are generated from the source comments with Doxygen: how the page is put together,
-every function in the engine and the app, the design rules, and the **References & credits** page (the
-Orca wiki pages, firmware docs and material data sheets the formulas and tables come from).
-
-They're published with the app on GitHub Pages at [`/docs/`](https://ging3rb3ardman.github.io/Calibration-Companion/docs/), or generate them locally (see above).
-
-## Publishing (for maintainers)
-
-- **GitHub Pages:** in the repository's Settings > Pages, set Source to "GitHub Actions". Every push to
-  `main` then runs the checks, builds the docs and publishes the app and the docs
-  (`.github/workflows/pages.yml`).
-- **Releases:** push a version tag (`git tag v1.0.0`, then `git push origin v1.0.0`) to create a GitHub
-  Release with `calibration-companion.html` attached (`.github/workflows/release.yml`).
+The [developer docs](https://ging3rb3ardman.github.io/Calibration-Companion/docs/) are generated from the source comments with Doxygen: how the page is put
+together, every function in the engine and the app, the design direction, and the **References & credits**
+page (the Orca wiki pages, firmware docs and material data sheets the formulas and tables come from).
 
 ## Credits and licence
 
