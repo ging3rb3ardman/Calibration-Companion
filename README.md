@@ -7,6 +7,8 @@ out the setting to type into Orca, with a **Copy Setting** button.
 It is **one self-contained HTML file** that works offline: fonts, icons and components are all embedded,
 and it makes no network requests.
 
+**[Open the app](https://<your-user>.github.io/<this-repo>/)** · **[Documentation](https://<your-user>.github.io/<this-repo>/docs/)** · **[Download](../../releases/latest)**
+
 <!-- Add a screenshot here, for example: ![Calibration Companion](screenshot.png) -->
 
 ## Use it
@@ -75,7 +77,7 @@ The developer docs are generated from the source comments with Doxygen: how the 
 every function in the engine and the app, the design rules, and the **References & credits** page (the
 Orca wiki pages, firmware docs and material data sheets the formulas and tables come from).
 
-They're published with the app on GitHub Pages at `/docs/`, or generate them locally (see above).
+They're published with the app on GitHub Pages at [`/docs/`](https://<your-user>.github.io/<this-repo>/docs/), or generate them locally (see above).
 
 ## Publishing (for maintainers)
 
