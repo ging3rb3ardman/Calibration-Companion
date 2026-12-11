@@ -7,7 +7,7 @@ out the setting to type into Orca, with a **Copy Setting** button.
 It is **one self-contained HTML file** that works offline: fonts, icons and components are all embedded,
 and it makes no network requests.
 
-**[Open the app](https://<your-user>.github.io/<this-repo>/)** · **[Documentation](https://<your-user>.github.io/<this-repo>/docs/)** · **[Download](../../releases/latest)**
+**[Open the app](https://ging3rb3ardman.github.io/Calibration-Companion/)** · **[Documentation](https://ging3rb3ardman.github.io/Calibration-Companion/docs/)** · **[Download](../../releases/latest)**
 
 <p align="center">
   <img src="screenshots/checklist.png" width="640" alt="Calibration Companion: a filament named Polymaker PETG Black with three of six steps done. The open step, Max volumetric speed, shows its inputs and the calculated result, 11.9 mm³/s, with a Copy Setting button. The other steps are folded above and below it.">
@@ -15,7 +15,7 @@ and it makes no network requests.
 
 ## Use it
 
-- **Open it online:** `https://<your-user>.github.io/<this-repo>/` (GitHub Pages, see below).
+- **Open it online:** <https://ging3rb3ardman.github.io/Calibration-Companion/>
 - **Or download it:** grab `calibration-companion.html` from the latest
   [release](../../releases/latest) (or from this repository) and open it in any modern browser.
 
@@ -86,7 +86,7 @@ The developer docs are generated from the source comments with Doxygen: how the 
 every function in the engine and the app, the design rules, and the **References & credits** page (the
 Orca wiki pages, firmware docs and material data sheets the formulas and tables come from).
 
-They're published with the app on GitHub Pages at [`/docs/`](https://<your-user>.github.io/<this-repo>/docs/), or generate them locally (see above).
+They're published with the app on GitHub Pages at [`/docs/`](https://ging3rb3ardman.github.io/Calibration-Companion/docs/), or generate them locally (see above).
 
 ## Publishing (for maintainers)
 
