@@ -1,0 +1,562 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tinted Cassette Colorways</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Share+Tech+Mono&display=swap">
+<style>
+/* Layout: proposal document (single column) around full-width instrument mockups and a three-up comparison.
+   One committed dark look (the app is dark-only); every colour is set here. Mockup palettes switch via
+   [data-palette] on .mock-root (not data-theme, which the host owns). */
+:root {
+  color-scheme: dark;
+  --doc-bg: #121212;
+  --doc-panel: #1a1a1a;
+  --doc-line: #333333;
+  --doc-text: #ebe7e3;
+  --doc-dim: #a9a39d;
+  --doc-accent: #e8b44a;
+  --font-body: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-display: "Share Tech Mono", "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+/* ---------- palettes ----------
+   Roles: bg/panel/group = tinted surfaces; line = subdued structure (field borders, cards);
+   line-2 = quieter dividers; frame = "where you are" (open step frame, active tab, focus, progress);
+   btn = "what you can press"; done/warn/err = status LEDs (always with a text label). */
+.mock-root, .mock-root[data-palette="signal"] {
+  --bg: #160f0e; --panel: #1e1513; --group: #251a18; --line: #8c6b63; --line-2: #3e2c29;
+  --text: #f3e7e4; --dim: #bba49e; --frame: #e44332; --frame-text: #ff8670; --on-frame: #1a0b08;
+  --btn: #e44332; --btn-text: #1a0b08; --btn-focus: #ff7a63; --btn-focus-text: #1a0b08; --btn-press: #f3e7e4; --btn-press-text: #160f0e;
+  --done: #f0cf8e; --warn: #f5a93a; --err: #ff6a4d; --off: #3a2a27; --off-line: #110b0a; --gauge: #e44332; --stripe: #3a2826;
+}
+.mock-root[data-palette="ember"] {
+  --bg: #17110d; --panel: #201712; --group: #281c15; --line: #917060; --line-2: #43302a;
+  --text: #f4e9e2; --dim: #bea898; --frame: #d74525; --frame-text: #f08a64; --on-frame: #000000;
+  --btn: #f2b33d; --btn-text: #1a1206; --btn-focus: #ffd27a; --btn-focus-text: #1a1206; --btn-press: #d74525; --btn-press-text: #000000;
+  --done: #7fc2b5; --warn: #f2b33d; --err: #ff6a55; --off: #3b2b22; --off-line: #120c09; --gauge: #d74525; --stripe: #3a2a22;
+}
+.mock-root[data-palette="phosphor"] {
+  --bg: #0f120b; --panel: #151a10; --group: #1a2013; --line: #62744b; --line-2: #323c27;
+  --text: #e9f0df; --dim: #a9b697; --frame: #81d109; --frame-text: #81d109; --on-frame: #0d1204;
+  --btn: #81d109; --btn-text: #0d1204; --btn-focus: #b4f04a; --btn-focus-text: #0d1204; --btn-press: #e9f0df; --btn-press-text: #0f120b;
+  --done: #5ec4d6; --warn: #f2b33d; --err: #ff6a4d; --off: #2e3626; --off-line: #0b0e08; --gauge: #81d109; --stripe: #2a3320;
+}
+/* the three from the first proposal, kept for comparison */
+.mock-root[data-palette="pcb"] {
+  --bg: #131313; --panel: #0d1a1a; --group: #003131; --line: #c78b00; --line-2: #4f4f4f;
+  --text: #eeeeee; --dim: #9fb3b3; --frame: #c78b00; --frame-text: #e0a21a; --on-frame: #131313;
+  --btn: #008b8b; --btn-text: #000000; --btn-focus: #ffffff; --btn-focus-text: #000000; --btn-press: #001919; --btn-press-text: #ffffff;
+  --done: #19c3c3; --warn: #e0a21a; --err: #cf4118; --off: #404040; --off-line: #202020; --gauge: #c78b00; --stripe: #2b4a4a;
+}
+.mock-root[data-palette="rust"] {
+  --bg: #202020; --panel: #2a2a2a; --group: #303030; --line: #808080; --line-2: #4a4a4a;
+  --text: #ffffff; --dim: #b4b4b4; --frame: #808080; --frame-text: #cccccc; --on-frame: #ffffff;
+  --btn: #602000; --btn-text: #ffffff; --btn-focus: #a04000; --btn-focus-text: #ffffff; --btn-press: #ffffff; --btn-press-text: #000000;
+  --done: #5fb3a8; --warn: #d9902a; --err: #c0392b; --off: #404040; --off-line: #202020; --gauge: #3b8a8a; --stripe: #4a4a4a;
+}
+.mock-root[data-palette="binary"] {
+  --bg: #c42e1e; --panel: #c42e1e; --group: #c42e1e; --line: #ffffff; --line-2: #ffffff;
+  --text: #ffffff; --dim: #ffe2de; --frame: #ffffff; --frame-text: #ffffff; --on-frame: #c42e1e;
+  --btn: #ffffff; --btn-text: #c42e1e; --btn-focus: #c42e1e; --btn-focus-text: #ffffff; --btn-press: #c42e1e; --btn-press-text: #ffffff;
+  --done: #ffffff; --warn: #ffffff; --err: #ffffff; --off: #c42e1e; --off-line: #ffffff; --gauge: #ffffff; --stripe: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--doc-bg); color: var(--doc-text);
+  font: 15px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
+.prose { max-width: 72ch; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; letter-spacing: 0.02em; }
+h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.05; text-transform: uppercase; }
+h2 { font-size: clamp(22px, 3.4vw, 30px); text-transform: uppercase; }
+h3 { font-size: 18px; text-transform: uppercase; }
+p { margin: 0; }
+.stack { display: grid; gap: 14px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--doc-dim); }
+.lede { color: var(--doc-dim); font-size: 16px; }
+.dim { color: var(--doc-dim); }
+code { font-family: var(--font-body); font-size: 0.92em; color: var(--doc-accent); }
+a { color: var(--doc-accent); }
+:focus-visible { outline: 2px solid var(--doc-accent); outline-offset: 2px; }
+
+.hero { display: grid; gap: 18px; padding-bottom: 24px; border-bottom: 3px double var(--doc-line); }
+.traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .traits { grid-template-columns: minmax(0, 1fr); } }
+.trait { border: 2px solid var(--doc-line); padding: 12px 14px; display: grid; gap: 4px; background: var(--doc-panel); }
+.trait b { font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+.trait span { color: var(--doc-dim); font-size: 13px; }
+.trait small { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--doc-accent); }
+
+/* palette picker */
+.picker-wrap { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.picker { display: flex; flex-wrap: wrap; border: 2px solid var(--doc-line); width: fit-content; max-width: 100%; }
+.picker button {
+  font: 500 13px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase;
+  background: transparent; color: var(--doc-text); border: 0; border-right: 2px solid var(--doc-line);
+  padding: 10px 14px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+}
+.picker button:last-child { border-right: 0; }
+.picker button[aria-pressed="true"] { background: var(--doc-text); color: var(--doc-bg); }
+.picker.ref button { font-size: 11px; padding: 7px 10px; color: var(--doc-dim); }
+.picker.ref button[aria-pressed="true"] { color: var(--doc-bg); }
+.picker .sw { display: inline-flex; gap: 2px; }
+.picker .sw i { width: 10px; height: 10px; display: block; border: 1px solid #0006; }
+.picker-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--doc-dim); }
+
+/* ================= mockup instrument ================= */
+.mock-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
+@media (max-width: 880px) { .mock-wrap { grid-template-columns: minmax(0, 1fr); } }
+.mock-root {
+  background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 14px; line-height: 1.45;
+  padding: 14px; border: 1px solid var(--doc-line); min-width: 0; transition: background-color .25s;
+}
+.mock-root[data-palette="binary"] { font-weight: 500; }
+.win { border: 3px solid var(--line); outline: 1px solid var(--line); outline-offset: 3px; background: var(--group); }
+.win.here { border-color: var(--frame); outline-color: var(--frame); }
+.cell { border: 2px solid var(--line-2); background: var(--panel); }
+.cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%); }
+
+.m-top { display: grid; gap: 10px; padding: 12px 14px 0; margin: 4px 4px 18px; }
+.m-brand { display: flex; align-items: center; gap: 12px; }
+.m-logo { width: 38px; height: 38px; display: grid; place-items: center; font: 20px var(--font-display); border: 2px solid var(--line); color: var(--text); flex: none; }
+.m-title { font: clamp(18px, 3.2vw, 28px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; }
+.m-sub { font-size: 12px; color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase; }
+.m-help { margin-left: auto; }
+.m-tabs { display: flex; margin: 0 -14px; border-top: 2px solid var(--line-2); }
+.m-tabs span { flex: 1; text-align: center; padding: 8px 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.m-tabs span.on { background: var(--frame); color: var(--on-frame); font-weight: 700; }
+
+.btn { font: 500 13px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; border: 0; padding: 9px 16px 9px 14px;
+  background: var(--btn); color: var(--btn-text); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.btn.focus { background: var(--btn-focus); color: var(--btn-focus-text); }
+.btn.press { background: var(--btn-press); color: var(--btn-press-text); font-weight: 700; }
+.btn.off { background: transparent; color: var(--dim); border: 2px dashed var(--line-2); padding: 7px 14px 7px 12px; }
+.btn.ghost { background: transparent; color: var(--text); border: 2px solid var(--line); padding: 7px 12px; }
+.icon-btn { width: 34px; height: 34px; display: inline-grid; place-items: center; border: 2px solid var(--line-2); color: var(--text); font: 15px var(--font-display); flex: none; }
+
+.beacon { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.beacon i { width: 12px; height: 12px; display: block; background: var(--off); border: 2px solid var(--off-line); outline: 1px solid var(--line-2); outline-offset: 1px; }
+.beacon.done i { background: var(--done); border-color: color-mix(in srgb, var(--done) 40%, black); }
+.beacon.active i { background: var(--text); border-color: var(--line-2); }
+.beacon.warn i { background: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, black); animation: blink 1s steps(1) infinite; }
+.beacon.err i { background: var(--err); border-color: color-mix(in srgb, var(--err) 40%, black); }
+.beacon.skip i { background: repeating-linear-gradient(45deg, var(--line) 0 2px, transparent 2px 5px); }
+@keyframes blink { 50% { background: var(--off); } }
+
+.leader { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.leader .fill { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--dim); transform: translateY(-4px); opacity: 0.6; }
+.leader .v { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.m-session { padding: 10px 12px; margin: 0 4px 22px; display: grid; gap: 8px; }
+.m-session .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.m-session .name { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.tag { border: 1px solid var(--line); padding: 0 6px; font-size: 11px; letter-spacing: 0.1em; }
+
+.gauge { display: flex; align-items: stretch; height: 24px; border: 2px solid var(--line-2); padding: 3px; background: var(--bg); min-width: 0; }
+.gauge .bar { background: var(--gauge); }
+.gauge .cur { border: 2px solid var(--gauge); margin: -3px 0; padding: 0 6px; display: grid; place-items: center; font-size: 11px; letter-spacing: 0.08em; white-space: nowrap; background: var(--bg); color: var(--text); }
+
+.m-stage { position: relative; perspective: 520px; display: grid; gap: 4px; padding: 0 4px; }
+.t-card { display: flex; align-items: center; gap: 12px; padding: 8px 10px; transform-origin: 50% 100%; min-width: 0; }
+.t-card.below { transform-origin: 50% 0; }
+.t-card .num { width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid var(--line-2); font: 16px var(--font-display); flex: none; color: var(--dim); }
+.t-card .ttl { display: grid; min-width: 0; flex: 1; }
+.t-card .ttl small { font-size: 10px; color: var(--dim); letter-spacing: 0.12em; text-transform: uppercase; }
+.t-card .ttl b { font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-card .res { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.a2 { transform: rotateX(28deg); filter: brightness(0.78); }
+.a1 { transform: rotateX(12deg); filter: brightness(0.9); }
+.b1 { transform: rotateX(-12deg); filter: brightness(0.9); }
+.b2 { transform: rotateX(-28deg); filter: brightness(0.78); }
+.t-card.locked { background-image: repeating-linear-gradient(135deg, transparent 0 9px, var(--stripe) 9px 11px); }
+
+.slot { margin: 14px 4px; }
+.s-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 2px solid var(--line-2); flex-wrap: wrap; }
+.s-head .num { width: 42px; height: 42px; display: grid; place-items: center; background: var(--frame); color: var(--on-frame); font: 22px var(--font-display); flex: none; }
+.s-head .ttl { flex: 1; min-width: 140px; display: grid; }
+.s-head .ttl small { font-size: 11px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
+.s-head .ttl b { font: 22px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 400; }
+.s-body { padding: 14px; display: grid; gap: 14px; }
+.seg { display: flex; border: 2px solid var(--line); width: fit-content; max-width: 100%; flex-wrap: wrap; }
+.seg span { padding: 6px 14px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-right: 2px solid var(--line); }
+.seg span:last-child { border-right: 0; }
+.seg span.on { background: var(--text); color: var(--bg); font-weight: 700; }
+.note { display: flex; gap: 10px; padding: 8px 10px; border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 9%, transparent); font-size: 13px; }
+.mock-root[data-palette="binary"] .note { background: transparent; border: 2px dashed var(--line); }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px 12px; }
+.field { position: relative; border: 2px solid var(--line); padding: 14px 10px 8px; min-width: 0; }
+.field label { position: absolute; top: -9px; left: 8px; background: var(--group); padding: 0 6px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.field .val { font-size: 16px; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; gap: 8px; }
+.field .val em { font-style: normal; color: var(--dim); font-size: 12px; }
+.field.focus { border-color: var(--frame); }
+.field.focus label { color: var(--frame-text); }
+.field.err { border-color: var(--err); }
+.field.err .msg { position: absolute; left: 0; bottom: -20px; font-size: 11px; color: var(--err); }
+.readout { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 12px 14px; border: 2px solid var(--line); background: var(--bg); }
+.readout .big { font: clamp(28px, 6vw, 44px)/1 var(--font-display); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.readout .big .ghost { color: color-mix(in srgb, var(--text) 14%, transparent); }
+.readout .lbl { display: grid; font-size: 11px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
+.readout .spacer { flex: 1; }
+.eq { font-size: 12px; color: var(--dim); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* legend */
+.legend { display: grid; gap: 18px; font-size: 13px; }
+.legend .box { border: 2px solid var(--doc-line); background: var(--doc-panel); padding: 14px; display: grid; gap: 10px; }
+.legend .mini { padding: 12px; display: grid; gap: 9px; }
+
+/* three-up */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .three { grid-template-columns: minmax(0, 1fr); } }
+.three figure { margin: 0; display: grid; gap: 10px; min-width: 0; align-content: start; }
+.three figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--doc-dim); }
+.three .mock-root { padding: 12px; }
+.three .s-head { padding: 10px; gap: 10px; }
+.three .s-head .num { width: 36px; height: 36px; font-size: 18px; }
+.three .s-head .ttl b { font-size: 18px; }
+.three .s-body { padding: 12px; gap: 12px; }
+.three .readout .big { font-size: 30px; }
+.three .t-card { padding: 6px 8px; }
+
+/* colorway specs */
+.spec { border: 2px solid var(--doc-line); background: var(--doc-panel); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+@media (max-width: 820px) { .spec { grid-template-columns: minmax(0, 1fr); } }
+.spec + .spec { margin-top: 16px; }
+.spec .about { padding: 18px; display: grid; gap: 12px; align-content: start; border-right: 2px solid var(--doc-line); }
+@media (max-width: 820px) { .spec .about { border-right: 0; border-bottom: 2px solid var(--doc-line); } }
+.spec .about ul { margin: 0; padding-left: 18px; color: var(--doc-dim); font-size: 13px; display: grid; gap: 5px; }
+.spec .about ul b { color: var(--doc-text); font-weight: 500; }
+.spec .name { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.spec .name code { font-size: 13px; }
+.roles { padding: 18px; display: grid; gap: 12px; }
+.role { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center; }
+@media (max-width: 480px) { .role { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.role > span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--doc-dim); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--doc-line); padding: 2px 8px 2px 2px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.chip i { width: 18px; height: 18px; display: block; border: 1px solid #0007; }
+.chip em { font-style: normal; color: var(--doc-dim); }
+.bar-strip { display: flex; height: 14px; border: 1px solid #0008; }
+.bar-strip i { display: block; }
+
+/* contrast table */
+.tbl-wrap { overflow-x: auto; border: 2px solid var(--doc-line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--doc-line); }
+th { font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--doc-dim); background: var(--doc-panel); }
+td { color: var(--doc-dim); font-variant-numeric: tabular-nums; }
+td:first-child { color: var(--doc-text); }
+td.n { text-align: right; }
+th.n { text-align: right; }
+
+.decisions { display: grid; gap: 12px; }
+.decision { border-left: 4px solid var(--doc-accent); padding: 4px 0 4px 14px; display: grid; gap: 2px; }
+.decision b { font-weight: 500; }
+.decision span { color: var(--doc-dim); font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) { .beacon.warn i { animation: none; } .mock-root { transition: none; } }
+</style>
+
+<div class="doc">
+
+  <header class="hero">
+    <span class="eyebrow">Design proposal 2 · Filament Calibration Utility · colourways</span>
+    <h1>Tinted Cassette colourways</h1>
+    <p class="lede prose">Three new palettes built from the traits you picked out of the first proposal. Each starts from Rust's quiet hardware look, tints every surface toward one hue the way Binary does, then saves one bright colour for the places you act.</p>
+    <div class="traits">
+      <div class="trait"><small>From Rust</small><b>Quiet until it matters</b><span>Surfaces, borders and text stay muted. Colour shows up only for a warning, a status or something to press.</span></div>
+      <div class="trait"><small>From Binary</small><b>One cohesive hue</b><span>Backgrounds, borders and text are all tinted from the same hue, so the whole screen reads as one colour family.</span></div>
+      <div class="trait"><small>From PCB</small><b>A signal colour for action</b><span>One bright accent marks the open step, the active tab, focus and the buttons, the way PCB's amber did.</span></div>
+    </div>
+  </header>
+
+  <section class="stack" aria-labelledby="h-mock">
+    <span class="eyebrow">01 · Live mockup</span>
+    <h2 id="h-mock">Try each colourway</h2>
+    <p class="prose dim">Same mid-session state as before: temperature and max volumetric speed done, pressure advance open, flow ratio and retraction locked. The first proposal's three palettes are still here for comparison.</p>
+    <div class="picker-wrap">
+      <div class="picker" role="group" aria-label="New colourways">
+        <button type="button" data-p="signal" aria-pressed="true"><span class="sw"><i style="background:#251a18"></i><i style="background:#8c6b63"></i><i style="background:#e44332"></i></span>Signal</button>
+        <button type="button" data-p="ember" aria-pressed="false"><span class="sw"><i style="background:#281c15"></i><i style="background:#d74525"></i><i style="background:#f2b33d"></i></span>Ember</button>
+        <button type="button" data-p="phosphor" aria-pressed="false"><span class="sw"><i style="background:#1a2013"></i><i style="background:#81d109"></i><i style="background:#5ec4d6"></i></span>Phosphor</button>
+      </div>
+      <span class="picker-label">First proposal</span>
+      <div class="picker ref" role="group" aria-label="Palettes from the first proposal">
+        <button type="button" data-p="pcb" aria-pressed="false">PCB</button>
+        <button type="button" data-p="rust" aria-pressed="false">Rust</button>
+        <button type="button" data-p="binary" aria-pressed="false">Binary</button>
+      </div>
+    </div>
+
+    <div class="mock-wrap">
+      <div class="mock-root" id="mock" data-palette="signal">
+        <div class="m-top win">
+          <div class="m-brand">
+            <span class="m-logo" aria-hidden="true">≡</span>
+            <div><div class="m-title">Filament Calibration</div><div class="m-sub">// Calibration checklist utility</div></div>
+            <span class="icon-btn m-help" aria-hidden="true">?</span>
+          </div>
+          <div class="m-tabs"><span class="on">Checklist</span><span>Summary</span></div>
+        </div>
+
+        <div class="m-session cell">
+          <div class="row">
+            <span class="name">PETG · Galaxy Black</span>
+            <span class="tag">PETG</span>
+            <span class="dim" style="margin-left:auto;font-size:12px">⌄ EXPAND</span>
+          </div>
+          <div class="gauge" role="img" aria-label="2 of 5 core steps done"><span class="bar" style="width:40%"></span><span class="cur">2/5 DONE</span></div>
+        </div>
+
+        <div class="m-stage">
+          <div class="t-card cell a2"><span class="num">01</span><span class="ttl"><small>Step 1</small><b>Temperature tower</b></span><span class="res">240 °C</span><span class="beacon done"><i></i>Done</span></div>
+          <div class="t-card cell a1"><span class="num">02</span><span class="ttl"><small>Step 2</small><b>Max volumetric speed</b></span><span class="res">12.33 mm³/s</span><span class="beacon warn"><i></i>Changed</span></div>
+
+          <div class="slot win here">
+            <div class="s-head">
+              <span class="num">03</span>
+              <span class="ttl"><small>Step 3 of 5 · core</small><b>Pressure advance</b></span>
+              <span class="beacon active"><i></i>In progress</span>
+              <span class="icon-btn" aria-hidden="true">⋮</span>
+            </div>
+            <div class="s-body">
+              <div class="seg"><span class="on">Tower</span><span>Line / pattern</span></div>
+              <div class="note"><span aria-hidden="true">!</span><span>Max volumetric speed changed after PA was tuned. Re-check PA if the change was large.</span></div>
+              <div class="fields">
+                <div class="field"><label>Start</label><div class="val">0</div></div>
+                <div class="field"><label>Step</label><div class="val">0.002</div></div>
+                <div class="field focus"><label>Best height</label><div class="val">8<em>mm</em></div></div>
+              </div>
+              <div class="readout">
+                <span class="lbl">Pressure advance<span class="eq">= start + step × height</span></span>
+                <span class="big" aria-label="0.016"><span class="ghost">0</span>.0160</span>
+                <span class="spacer"></span>
+                <span class="btn cut">Copy setting</span>
+              </div>
+              <div class="leader" style="font-size:12px;color:var(--dim)"><span>Carried forward · max volumetric speed</span><span class="fill"></span><span class="v">12.33 mm³/s</span></div>
+              <div class="actions"><span class="btn ghost">Skip</span><span class="btn ghost">Orca wiki ↗</span></div>
+            </div>
+          </div>
+
+          <div class="t-card cell below b1 locked"><span class="num">04</span><span class="ttl"><small>Step 4</small><b>Flow ratio</b></span><span class="beacon"><i></i>Locked</span></div>
+          <div class="t-card cell below b2 locked"><span class="num">05</span><span class="ttl"><small>Step 5</small><b>Retraction</b></span><span class="beacon"><i></i>Locked</span></div>
+        </div>
+      </div>
+
+      <aside class="legend" aria-label="Component states in the selected colourway">
+        <div class="box">
+          <h3>Status</h3>
+          <div class="mini mock-root" data-palette="signal" data-mirror>
+            <span class="beacon"><i></i>Locked</span>
+            <span class="beacon active"><i></i>In progress</span>
+            <span class="beacon done"><i></i>Done</span>
+            <span class="beacon warn"><i></i>Changed</span>
+            <span class="beacon skip"><i></i>Skipped</span>
+            <span class="beacon err"><i></i>Out of range</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Buttons</h3>
+          <div class="mini mock-root" data-palette="signal" data-mirror>
+            <span><span class="btn cut">Copy setting</span></span>
+            <span><span class="btn cut focus">Focused / hover</span></span>
+            <span><span class="btn cut press">Pressed</span></span>
+            <span><span class="btn cut off">Disabled</span></span>
+            <span><span class="btn ghost">Secondary</span></span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Fields</h3>
+          <div class="mini mock-root" data-palette="signal" data-mirror style="gap:22px;padding-top:20px;padding-bottom:28px">
+            <div class="field"><label>Idle</label><div class="val">0.002</div></div>
+            <div class="field focus"><label>Focused</label><div class="val">8<em>mm</em></div></div>
+            <div class="field err"><label>Error</label><div class="val">600<em>mm</em></div><span class="msg">max 500</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="h-three">
+    <span class="eyebrow">02 · Side by side</span>
+    <h2 id="h-three">The same step in all three</h2>
+    <div class="three">
+      <figure>
+        <figcaption><span>Signal</span><span>#E44332</span></figcaption>
+        <div class="mock-root" data-palette="signal" aria-hidden="true">
+          <div class="t-card cell a1" style="margin-bottom:6px"><span class="num">02</span><span class="ttl"><small>Step 2</small><b>Max vol. speed</b></span><span class="beacon done"><i></i>Done</span></div>
+          <div class="win here">
+            <div class="s-head"><span class="num">03</span><span class="ttl"><small>Step 3</small><b>Pressure advance</b></span></div>
+            <div class="s-body">
+              <div class="seg"><span class="on">Tower</span><span>Line</span></div>
+              <div class="field focus"><label>Best height</label><div class="val">8<em>mm</em></div></div>
+              <div class="readout"><span class="big"><span class="ghost">0</span>.0160</span><span class="spacer"></span><span class="btn cut">Copy</span></div>
+            </div>
+          </div>
+          <div class="t-card cell below b1 locked" style="margin-top:6px"><span class="num">04</span><span class="ttl"><small>Step 4</small><b>Flow ratio</b></span><span class="beacon"><i></i>Locked</span></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption><span>Ember</span><span>#D74525</span></figcaption>
+        <div class="mock-root" data-palette="ember" aria-hidden="true">
+          <div class="t-card cell a1" style="margin-bottom:6px"><span class="num">02</span><span class="ttl"><small>Step 2</small><b>Max vol. speed</b></span><span class="beacon done"><i></i>Done</span></div>
+          <div class="win here">
+            <div class="s-head"><span class="num">03</span><span class="ttl"><small>Step 3</small><b>Pressure advance</b></span></div>
+            <div class="s-body">
+              <div class="seg"><span class="on">Tower</span><span>Line</span></div>
+              <div class="field focus"><label>Best height</label><div class="val">8<em>mm</em></div></div>
+              <div class="readout"><span class="big"><span class="ghost">0</span>.0160</span><span class="spacer"></span><span class="btn cut">Copy</span></div>
+            </div>
+          </div>
+          <div class="t-card cell below b1 locked" style="margin-top:6px"><span class="num">04</span><span class="ttl"><small>Step 4</small><b>Flow ratio</b></span><span class="beacon"><i></i>Locked</span></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption><span>Phosphor</span><span>#81D109</span></figcaption>
+        <div class="mock-root" data-palette="phosphor" aria-hidden="true">
+          <div class="t-card cell a1" style="margin-bottom:6px"><span class="num">02</span><span class="ttl"><small>Step 2</small><b>Max vol. speed</b></span><span class="beacon done"><i></i>Done</span></div>
+          <div class="win here">
+            <div class="s-head"><span class="num">03</span><span class="ttl"><small>Step 3</small><b>Pressure advance</b></span></div>
+            <div class="s-body">
+              <div class="seg"><span class="on">Tower</span><span>Line</span></div>
+              <div class="field focus"><label>Best height</label><div class="val">8<em>mm</em></div></div>
+              <div class="readout"><span class="big"><span class="ghost">0</span>.0160</span><span class="spacer"></span><span class="btn cut">Copy</span></div>
+            </div>
+          </div>
+          <div class="t-card cell below b1 locked" style="margin-top:6px"><span class="num">04</span><span class="ttl"><small>Step 4</small><b>Flow ratio</b></span><span class="beacon"><i></i>Locked</span></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="h-specs">
+    <span class="eyebrow">03 · The colourways</span>
+    <h2 id="h-specs">How each one is built</h2>
+    <p class="prose dim">Every colourway fills the same roles, so switching later is a token swap. <b style="color:var(--doc-text);font-weight:500">Frame</b> marks where you are (open step, active tab, focus, progress). <b style="color:var(--doc-text);font-weight:500">Action</b> marks what you can press.</p>
+
+    <article class="spec" aria-labelledby="s-signal">
+      <div class="about">
+        <div class="name"><h3 id="s-signal">Signal</h3><code>#E44332</code></div>
+        <div class="bar-strip" aria-hidden="true"><i style="flex:3;background:#160f0e"></i><i style="flex:3;background:#251a18"></i><i style="flex:1;background:#8c6b63"></i><i style="flex:1;background:#bba49e"></i><i style="flex:1;background:#e44332"></i><i style="flex:.5;background:#f0cf8e"></i></div>
+        <ul>
+          <li><b>Closest to Binary.</b> Binary's red-orange, darkened into near-black reds for every surface.</li>
+          <li><b>One accent does everything</b>: frame and buttons are both #E44332, so the eye has a single colour to follow.</li>
+          <li><b>Pairing:</b> a warm sand (#F0CF8E) for Done, so finished steps feel calm, not alarming.</li>
+          <li><b>Watch:</b> the accent is red, the usual colour for errors. Errors use a lighter coral, a blinking LED and a text label to stay distinct.</li>
+        </ul>
+      </div>
+      <div class="roles">
+        <div class="role"><span>Surfaces</span><div class="chips"><span class="chip"><i style="background:#160f0e"></i>bg #160F0E</span><span class="chip"><i style="background:#1e1513"></i>panel #1E1513</span><span class="chip"><i style="background:#251a18"></i>group #251A18</span></div></div>
+        <div class="role"><span>Lines</span><div class="chips"><span class="chip"><i style="background:#8c6b63"></i>line #8C6B63</span><span class="chip"><i style="background:#3e2c29"></i>divider #3E2C29</span></div></div>
+        <div class="role"><span>Text</span><div class="chips"><span class="chip"><i style="background:#f3e7e4"></i>text #F3E7E4</span><span class="chip"><i style="background:#bba49e"></i>dim #BBA49E</span></div></div>
+        <div class="role"><span>Frame</span><div class="chips"><span class="chip"><i style="background:#e44332"></i>#E44332</span><span class="chip"><i style="background:#ff8670"></i>as text #FF8670</span></div></div>
+        <div class="role"><span>Action</span><div class="chips"><span class="chip"><i style="background:#e44332"></i>button #E44332</span><span class="chip"><i style="background:#ff7a63"></i>focus #FF7A63</span></div></div>
+        <div class="role"><span>Status</span><div class="chips"><span class="chip"><i style="background:#f0cf8e"></i>done #F0CF8E</span><span class="chip"><i style="background:#f5a93a"></i>changed #F5A93A</span><span class="chip"><i style="background:#ff6a4d"></i>error #FF6A4D</span></div></div>
+      </div>
+    </article>
+
+    <article class="spec" aria-labelledby="s-ember">
+      <div class="about">
+        <div class="name"><h3 id="s-ember">Ember</h3><code>#D74525</code></div>
+        <div class="bar-strip" aria-hidden="true"><i style="flex:3;background:#17110d"></i><i style="flex:3;background:#281c15"></i><i style="flex:1;background:#917060"></i><i style="flex:1;background:#bea898"></i><i style="flex:1;background:#d74525"></i><i style="flex:1;background:#f2b33d"></i><i style="flex:.5;background:#7fc2b5"></i></div>
+        <ul>
+          <li><b>Two-tone, the most PCB-like.</b> Burnt orange tints the screen and frames the open step; amber is reserved for buttons.</li>
+          <li><b>Clear split</b>: orange = where you are, amber = what you press. The Copy button is the brightest thing on screen.</li>
+          <li><b>Pairing:</b> a muted teal (#7FC2B5) for Done, the complementary cool note against all the warmth.</li>
+          <li><b>Watch:</b> "Changed" shares the amber of the buttons; it's told apart by blinking and its label.</li>
+        </ul>
+      </div>
+      <div class="roles">
+        <div class="role"><span>Surfaces</span><div class="chips"><span class="chip"><i style="background:#17110d"></i>bg #17110D</span><span class="chip"><i style="background:#201712"></i>panel #201712</span><span class="chip"><i style="background:#281c15"></i>group #281C15</span></div></div>
+        <div class="role"><span>Lines</span><div class="chips"><span class="chip"><i style="background:#917060"></i>line #917060</span><span class="chip"><i style="background:#43302a"></i>divider #43302A</span></div></div>
+        <div class="role"><span>Text</span><div class="chips"><span class="chip"><i style="background:#f4e9e2"></i>text #F4E9E2</span><span class="chip"><i style="background:#bea898"></i>dim #BEA898</span></div></div>
+        <div class="role"><span>Frame</span><div class="chips"><span class="chip"><i style="background:#d74525"></i>#D74525</span><span class="chip"><i style="background:#f08a64"></i>as text #F08A64</span></div></div>
+        <div class="role"><span>Action</span><div class="chips"><span class="chip"><i style="background:#f2b33d"></i>button #F2B33D</span><span class="chip"><i style="background:#ffd27a"></i>focus #FFD27A</span></div></div>
+        <div class="role"><span>Status</span><div class="chips"><span class="chip"><i style="background:#7fc2b5"></i>done #7FC2B5</span><span class="chip"><i style="background:#f2b33d"></i>changed #F2B33D</span><span class="chip"><i style="background:#ff6a55"></i>error #FF6A55</span></div></div>
+      </div>
+    </article>
+
+    <article class="spec" aria-labelledby="s-phosphor">
+      <div class="about">
+        <div class="name"><h3 id="s-phosphor">Phosphor</h3><code>#81D109</code></div>
+        <div class="bar-strip" aria-hidden="true"><i style="flex:3;background:#0f120b"></i><i style="flex:3;background:#1a2013"></i><i style="flex:1;background:#62744b"></i><i style="flex:1;background:#a9b697"></i><i style="flex:1;background:#81d109"></i><i style="flex:.5;background:#5ec4d6"></i></div>
+        <ul>
+          <li><b>Green-screen terminal.</b> Olive-black surfaces with lime as the single accent, like an old phosphor monitor.</li>
+          <li><b>Highest contrast</b> of the three: lime against the dark olive is about 8.8:1, so the open step and buttons jump out most.</li>
+          <li><b>Pairing:</b> a cyan (#5EC4D6) for Done, a cool neighbour of lime that doesn't read as "go" next to it.</li>
+          <li><b>Watch:</b> lime is often read as "success". Here it means "act here", so Done must stay cyan to avoid mixed signals.</li>
+        </ul>
+      </div>
+      <div class="roles">
+        <div class="role"><span>Surfaces</span><div class="chips"><span class="chip"><i style="background:#0f120b"></i>bg #0F120B</span><span class="chip"><i style="background:#151a10"></i>panel #151A10</span><span class="chip"><i style="background:#1a2013"></i>group #1A2013</span></div></div>
+        <div class="role"><span>Lines</span><div class="chips"><span class="chip"><i style="background:#62744b"></i>line #62744B</span><span class="chip"><i style="background:#323c27"></i>divider #323C27</span></div></div>
+        <div class="role"><span>Text</span><div class="chips"><span class="chip"><i style="background:#e9f0df"></i>text #E9F0DF</span><span class="chip"><i style="background:#a9b697"></i>dim #A9B697</span></div></div>
+        <div class="role"><span>Frame</span><div class="chips"><span class="chip"><i style="background:#81d109"></i>#81D109</span></div></div>
+        <div class="role"><span>Action</span><div class="chips"><span class="chip"><i style="background:#81d109"></i>button #81D109</span><span class="chip"><i style="background:#b4f04a"></i>focus #B4F04A</span></div></div>
+        <div class="role"><span>Status</span><div class="chips"><span class="chip"><i style="background:#5ec4d6"></i>done #5EC4D6</span><span class="chip"><i style="background:#f2b33d"></i>changed #F2B33D</span><span class="chip"><i style="background:#ff6a4d"></i>error #FF6A4D</span></div></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="stack" aria-labelledby="h-contrast">
+    <span class="eyebrow">04 · Accessibility</span>
+    <h2 id="h-contrast">Contrast check</h2>
+    <p class="prose dim">Every pairing meets WCAG AA: 4.5:1 for text, 3:1 for borders, LEDs and button shapes. Four colours were adjusted to get there: the field borders in Signal and Ember were lightened, both red-orange accents got a lighter shade for use as text, and Ember's pressed-button label is pure black.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Pairing</th><th class="n">Needs</th><th class="n">Signal</th><th class="n">Ember</th><th class="n">Phosphor</th></tr></thead>
+        <tbody>
+          <tr><td>Text on panel</td><td class="n">4.5</td><td class="n">14.0</td><td class="n">13.9</td><td class="n">14.3</td></tr>
+          <tr><td>Secondary text on panel</td><td class="n">4.5</td><td class="n">7.2</td><td class="n">7.3</td><td class="n">7.8</td></tr>
+          <tr><td>Button label on button</td><td class="n">4.5</td><td class="n">4.7</td><td class="n">10.0</td><td class="n">10.0</td></tr>
+          <tr><td>Focused button label</td><td class="n">4.5</td><td class="n">7.5</td><td class="n">13.0</td><td class="n">14.0</td></tr>
+          <tr><td>Pressed button label</td><td class="n">4.5</td><td class="n">15.7</td><td class="n">4.8</td><td class="n">16.2</td></tr>
+          <tr><td>Accent used as text</td><td class="n">4.5</td><td class="n">7.2</td><td class="n">6.7</td><td class="n">8.8</td></tr>
+          <tr><td>Error text</td><td class="n">4.5</td><td class="n">6.0</td><td class="n">5.9</td><td class="n">5.9</td></tr>
+          <tr><td>Open-step frame vs panel</td><td class="n">3</td><td class="n">4.2</td><td class="n">3.8</td><td class="n">8.8</td></tr>
+          <tr><td>Field border vs panel</td><td class="n">3</td><td class="n">3.6</td><td class="n">3.7</td><td class="n">3.3</td></tr>
+          <tr><td>Done LED vs panel</td><td class="n">3</td><td class="n">12.0</td><td class="n">8.6</td><td class="n">8.7</td></tr>
+          <tr><td>Changed LED vs panel</td><td class="n">3</td><td class="n">9.1</td><td class="n">9.5</td><td class="n">9.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="dim" style="font-size:13px">Signal's button label (4.7:1) has the least headroom; its button text is set at medium weight to help.</p>
+  </section>
+
+  <section class="stack" aria-labelledby="h-next">
+    <span class="eyebrow">05 · Your call</span>
+    <h2 id="h-next">Picking one</h2>
+    <div class="decisions">
+      <div class="decision"><b>Signal</b><span>if you want the most cohesive, single-colour screen (strongest Binary trait).</span></div>
+      <div class="decision"><b>Ember</b><span>if you want the clearest "press here" signal (strongest PCB trait), at the cost of a second accent.</span></div>
+      <div class="decision"><b>Phosphor</b><span>if you want maximum contrast and a cooler, terminal feel that breaks from the warm palettes.</span></div>
+      <div class="decision"><b>Mix</b><span>roles are interchangeable: for example Signal's surfaces with Ember's amber buttons.</span></div>
+    </div>
+  </section>
+
+  <footer class="dim" style="font-size:12px;border-top:3px double var(--doc-line);padding-top:14px">Follows "Cassette Restyle Proposal". Contrast ratios computed with the WCAG 2.x relative-luminance formula. Mockups are static HTML; values are this project's own test vectors.</footer>
+</div>
+
+<script>
+(() => {
+  const buttons = document.querySelectorAll('.picker button');
+  const set = p => {
+    document.getElementById('mock').dataset.palette = p;
+    document.querySelectorAll('[data-mirror]').forEach(el => { el.dataset.palette = p; });
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === p)));
+    try { localStorage.setItem('cassette-colourways-palette', p); } catch (e) { /* storage blocked */ }
+  };
+  buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.p)));
+  let saved = null;
+  try { saved = localStorage.getItem('cassette-colourways-palette'); } catch (e) { /* storage blocked */ }
+  if (saved && [...buttons].some(b => b.dataset.p === saved)) set(saved);
+})();
+</script>
+
+</body></html>

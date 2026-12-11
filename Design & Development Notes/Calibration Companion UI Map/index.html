@@ -1,0 +1,354 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Calibration Companion UI Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4eee6; --panel: #fbf7f1; --text: #2a1f17; --dim: #6b5a4c; --line: #d6c8b7; --accent: #a8391b; --code: #7a4a00; --code-bg: #efe3d2;
+  /* The figure is always "the screen": dark in both themes. */
+  --fig-bg: #120d0a; --fig-line: #3a2a20; --fig-code: #f2b33d; --fig-role: #c9b39a; --fig-num: #d74525;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17110d; --panel: #201712; --text: #e8c9a8; --dim: #bea898; --line: #43302a; --accent: #f08a64; --code: #f2b33d; --code-bg: #2a1d15;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17110d; --panel: #201712; --text: #e8c9a8; --dim: #bea898; --line: #43302a; --accent: #f08a64; --code: #f2b33d; --code-bg: #2a1d15;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 'IBM Plex Mono', ui-monospace, monospace;
+}
+.wrap {
+  max-width: 1520px; margin: 0 auto;
+  padding: 32px max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left));
+}
+h1, h2, h3 { font-family: 'Share Tech Mono', monospace; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.1; }
+h2 { font-size: 22px; margin: 48px 0 6px; }
+h3 { font-size: 16px; color: var(--accent); margin: 28px 0 8px; }
+.kicker { color: var(--accent); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+p { max-width: 78ch; margin: 10px 0; }
+.lede { color: var(--dim); }
+code { font-family: 'IBM Plex Mono', monospace; color: var(--code); background: var(--code-bg); padding: 0 4px; font-size: .93em; overflow-wrap: anywhere; }
+
+.fig {
+  background: var(--fig-bg); border: 1px solid var(--fig-line); margin: 24px 0 0; position: relative;
+}
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption { color: var(--fig-role); font-size: 12px; padding: 10px 14px; border-top: 1px solid var(--fig-line); }
+.fig.compact { position: sticky; top: 0; z-index: 2; }
+@media (max-height: 640px) { .fig.compact { position: relative; } }
+
+svg text { font-family: 'IBM Plex Mono', monospace; }
+.lbl { cursor: pointer; }
+.lbl .code { fill: var(--fig-code); font-size: 13px; font-weight: 500; }
+.lbl .num { fill: var(--fig-num); font-weight: 700; }
+.lbl .role, text.role { fill: var(--fig-role); font-size: 11px; }
+.lead-halo { stroke: #000; stroke-opacity: .65; stroke-width: 3.5; fill: none; }
+.lead { stroke: var(--fig-code); stroke-width: 1.2; fill: none; opacity: .8; }
+.dot { fill: var(--fig-code); stroke: #000; stroke-width: 1.5; }
+.badge rect { fill: var(--fig-code); stroke: #000; stroke-width: 1.5; }
+.badge text { fill: #1a1206; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.hi { fill: none; stroke: var(--fig-code); stroke-width: 2; stroke-dasharray: 6 4; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.co { transition: opacity .15s; }
+svg.focus .co { opacity: .18; }
+svg.focus .co.on { opacity: 1; }
+svg .co.on .hi { opacity: 1; }
+svg .co.on .lead { opacity: 1; stroke-width: 2; }
+
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 28px; }
+.group h3 { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.group ol { list-style: none; margin: 0; padding: 0; }
+.item {
+  display: grid; grid-template-columns: 30px 1fr; gap: 2px 10px; padding: 8px 6px; border-bottom: 1px dashed var(--line);
+  cursor: pointer; outline-offset: -2px;
+}
+.item:hover, .item.on { background: var(--panel); }
+.item:focus-visible { outline: 2px solid var(--accent); }
+.item .n { font-family: 'Share Tech Mono', monospace; color: var(--accent); font-size: 16px; line-height: 1.4; }
+.item .c { font-weight: 500; }
+.item .d { grid-column: 2; color: var(--dim); font-size: 13.5px; }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+.tbl th { font-weight: 500; color: var(--dim); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.tbl-wrap { overflow-x: auto; }
+.sw { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; border: 1px solid #0006; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 40px; }
+.foot { margin-top: 56px; color: var(--dim); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Calibration Companion · revision 66 · Ember palette · 1280 × 1000 desktop</div>
+  <h1>UI map: code names on screen</h1>
+  <p class="lede">Each callout names the element as <code>app.js</code> builds it and <code>app.css</code> styles it: a selector, an id, or a Material Web tag. Hover or tap a callout or a list entry to outline that element on the screenshot.</p>
+
+  <figure class="fig" id="fig-main">
+    <svg id="svg-main" role="img" aria-label="Screenshot of Calibration Companion with callouts naming each element"></svg>
+    <figcaption>A demo filament "PETG Black": Setup and Temperature finished, Max volumetric speed open in the slot. Steps 04 to 11 continue below the stage.</figcaption>
+  </figure>
+
+  <h2>Elements</h2>
+  <p class="lede">Numbers match the callouts. The figure has room for labels at 1240px and wider; on narrower screens the numbers mark the spots and this list carries the names.</p>
+  <div class="legend" id="legend"></div>
+
+  <h2>Calculator panel</h2>
+  <p class="lede">The same step with the calculator cell pressed. Steps whose value is computed get the cell; record-only steps don't.</p>
+  <figure class="fig" id="fig-calc">
+    <svg id="svg-calc" role="img" aria-label="Close-up of the open calculator panel above the result readout"></svg>
+  </figure>
+  <div class="legend" id="legend-calc"></div>
+
+  <div class="two">
+    <section>
+      <h2>Cell kit</h2>
+      <p class="lede">The frame-break vocabulary in <code>app.css</code>. Labels attach to a frame's edge instead of floating inside it.</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>.hang.tl</code> / <code>.hang.tr</code></td><td>Cell group resting on a frame's top line (sharing its 2px border).</td></tr>
+          <tr><td><code>.hang.bl</code> / <code>.hang.br</code></td><td>Cell group hanging from a frame's bottom line.</td></tr>
+          <tr><td><code>.cell</code> / <code>.cell.tall</code></td><td>28px / 32px boxed cell. Boxed = something you can address or press.</td></tr>
+          <tr><td><code>.cell.on</code>, <code>[aria-pressed]</code>, <code>[aria-selected]</code></td><td>Filled cell: the current or primary one. One per group.</td></tr>
+          <tr><td><code>button.cell</code></td><td>Pressable cell, drawn in the action colour.</td></tr>
+          <tr><td><code>.meta</code></td><td>Unboxed 10.5px uppercase text: information only.</td></tr>
+          <tr><td><code>.led</code></td><td>8px square status light, always next to a text label.</td></tr>
+          <tr><td><code>--cut-poly</code>, <code>--cut-band</code></td><td>The 45° corner cut and its border line. One cut per element.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Colour roles</h2>
+      <p class="lede">Palette roles (<code>--c-*</code>) in Ember. Phosphor swaps the values, not the names.</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Role</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sw" style="background:#d74525"></span><code>--c-frame</code></td><td>"Where you are": slot frame, active tab, logo, filled cells, progress.</td></tr>
+          <tr><td><span class="sw" style="background:#f2b33d"></span><code>--c-btn</code></td><td>"What you press": filled buttons, checkbox, the expected field.</td></tr>
+          <tr><td><span class="sw" style="background:#7fc2b5"></span><code>--c-done</code></td><td>Done LEDs and step-number blocks.</td></tr>
+          <tr><td><span class="sw" style="background:#e8c9a8"></span><code>--c-text</code></td><td>Body text, tinted into the palette hue (no white anywhere).</td></tr>
+          <tr><td><span class="sw" style="background:#917060"></span><code>--c-line</code></td><td>Quiet structure: field borders, header and filament frames.</td></tr>
+          <tr><td><span class="sw" style="background:#43302a"></span><code>--c-line-2</code></td><td>Dividers and collapsed card frames.</td></tr>
+          <tr><td><span class="sw" style="background:#201712"></span><code>--c-panel</code></td><td>Card and panel surfaces.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <h2>Not in this capture</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Element</th><th>Where it appears</th></tr></thead>
+    <tbody>
+      <tr><td><code>md-outlined-segmented-button-set</code></td><td>Method picker in steps with a choice (Setup printer class, Pressure advance, Flow ratio, firmware steps).</td></tr>
+      <tr><td><code>md-suggestion-chip</code></td><td>Quick-fill values (Temperature, Flow) and material tags in the Tags dialog.</td></tr>
+      <tr><td><code>md-input-chip</code></td><td>Filament tags in the Tags dialog, drag to reorder.</td></tr>
+      <tr><td><code>.notes</code> (<code>.warn</code> / tip)</td><td>Warnings and tips under the fields, with a left rule.</td></tr>
+      <tr><td><code>.snippet</code></td><td>G-code / model text with its own Copy button (optional firmware steps).</td></tr>
+      <tr><td><code>md-badge</code></td><td>Dot on a step-number block when its result changed since the last copy.</td></tr>
+      <tr><td><code>#cele-msg</code></td><td>"Calibration complete" cell hanging from the filament panel's bottom-left during the celebration.</td></tr>
+      <tr><td><code>md-filled-card.summary</code></td><td>Summary tab: results in order, copy-all, change history.</td></tr>
+      <tr><td><code>md-dialog</code></td><td>Help, Tags, filament library, export / import, confirmations.</td></tr>
+      <tr><td><code>.snackbar</code></td><td>Custom toast (copied, locked step, storage notices).</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="foot">Captured from <code>calibration-companion.html</code> in headless Edge at 2× pixel density; element boxes measured from the live DOM with <code>getBoundingClientRect()</code>.</p>
+</div>
+
+<script>
+/* Element boxes in page CSS px (x, y, w, h), measured from the live page. a = anchor override, s = side override. */
+const MAIN = { ox: 200, oy: 0, w: 880, h: 1000, img: 'ui-main.png', groups: [
+  ['Header', [
+    ['.brand-sub.meta', 'Subtitle as unboxed meta', 'Unboxed meta text above the header window\'s top-left: what the app is.', [248,19.5,256,10.5]],
+    ['#app-actions .pt-btn', 'Palette toggle (Ember / Phosphor)', 'Two tall cells resting on the window\'s top-right edge; the current palette is pressed (filled). Ember\'s top-left corner carries the group\'s cut.', [787.7,8,214.3,32]],
+    ['.help-cell', 'Help cell', 'Opens the help dialog (also the ? key).', [1000,8,34,32]],
+    ['.top-bar', 'Header window', 'The app bar: a 2px frame holding logo and title, corner cut bottom-right (plated: a clipped ::before plate, so the hung cells still land on its border).', [246,38,788,76], 'L', [247,100]],
+    ['.logo', 'Logo tile', 'Square tile in the frame colour, same size as the title (--brand-size).', [264,54,44,44]],
+    ['.brand-title', 'App title', '"Calibration Companion" in Share Tech Mono.', [322,54,429,44], 'L', [340,76]],
+    ['#tabs [role=tab]', 'Checklist | Summary tabs', 'Custom tab cells hanging from the window\'s bottom-left (#tabs.hang.bl). The current tab is filled; Summary shows its done count (.tab-count). Arrow keys move between them.', [246,112,215,32]],
+  ]],
+  ['Filament panel', [
+    ['.save-meta', 'Save state LED + text', 'SAVED / UNSAVED / SAVING… as an LED and unboxed meta on the panel\'s top edge, fed by the Save-to-file sync.', [798,152.8,69.4,10.5]],
+    ['.fil-pick', 'Filament selector cell', '"FILAMENT 01/01 ▾": opens an md-menu of pinned and recent filaments, New filament and Manage filaments….', [879.6,144,154.4,28]],
+    ['#session', 'Filament panel', 'The "spool label" frame for the current filament: name, gauge, actions; cells rest on its top edge and hang from its bottom edge.', [246,170,788,95], 'L', [247,200]],
+    ['.fil-name', 'Filament name', 'A bare input (not a text field) in Share Tech Mono with a dashed underline, solid in the frame colour on focus.', [264,184,330,40]],
+    ['.save-btn', 'Save to file', 'md-icon-button: writes the library into the HTML file itself (File System Access) or downloads a copy.', [946,184,40,40]],
+    ['md-icon-button + md-menu', 'Filament ⋮ menu', 'Pin, show/hide optional steps, reset, duplicate, export, import, save to file, delete.', [986,184,40,40]],
+    ['md-linear-progress', 'Gauge', 'Done in the frame colour, skipped as a solid line, remaining as square buffer dots (squareDots() swaps Material\'s round mask).', [264,239.5,675,4], 'L', [520,241.5]],
+    ['.gauge-text', 'Done count', '"3/6 DONE" (· N SKIPPED when any are).', [950,232,66,18]],
+    ['.fil-tags .cell.on', 'Material tag (filled)', 'The tag that matches the material table; it drives Setup\'s autofill and the temperature suggestions.', [761.8,263,55.7,28], 'R', [790,291]],
+    ['.fil-tags.hang.br', 'Tag cells + "+ TAG"', 'Tags hang from the panel\'s bottom-right; drag to reorder, any cell opens the Tags dialog. The first cell carries the group\'s bottom-left cut.', [761.8,263,272,28], 'R', [1002,291]],
+  ]],
+  ['Tread and slot', [
+    ['.step-head .head-result.parts', 'Setup\'s labelled values', 'LH / 1ST / OUT / IN / FILL: dim keys, full names in tooltips.', [599,310,259,14], 'L', [612,317]],
+    ['#steps > .step', 'Collapsed tread link', 'A step reduced to its header, chained edge to edge and tilted with rotateX: the further from the slot, the steeper.', [246,340.5,788,61.5], 'L', [262,352]],
+    ['.head-leader', 'Dot leader', 'Dotted rule from the title to the result on collapsed headers (CSS :has).', [505.6,376,240.2,1.7], 'L', [530,376]],
+    ['.head-result', 'Collapsed result', 'The step\'s result in Share Tech Mono.', [756.8,360.6,58.9,20.5]],
+    ['.head-copy', 'Copy icon', 'Copies the result from a collapsed header (hidden on phones).', [832,358,26,26]],
+    ['#steps > .step::after', 'Bottom-left notch', 'Collapsed cards are cut bottom-left, nested with the step-number block\'s cut at an equal 15px gap.', [246,385,18,17], 'L', [253,394]],
+    ['#slot-labels .hang.tl', 'Slot label: step number', '[STEP 03 / 06] filled, plus [METHOD] when the step has a choice. Slides out from behind the slot on each switch.', [239,406,117,24]],
+    ['#focus-frame', 'Fixed centre slot', 'Double-line frame (stacked box-shadow rings) that stays put; the open card is positioned over it and only its height animates.', [240,430,800,440], 'L', [241,660]],
+    ['md-elevated-card.step.open', 'Open step card', 'The one open step, clipped to the slot; its body scrolls inside if it is taller than the stage.', [246,436,788,428], 'R', [1033,720]],
+    ['#slot-labels .hang.br', 'Slot label: result + COPY', 'Live result and a mouse-only Copy cell hanging from the slot\'s bottom edge.', [857,870,184,24]],
+    ['#tread-stage', 'Stage', 'The fixed-height area the tread turns in (overflow: clip; wheel, touch, Page Up / Down).', [230,299,820,701], 'L', [231,930]],
+    ['.step[data-status=locked]', 'Locked step', 'Hatched card. The tread turns past it (parked) but it won\'t open until earlier steps are done.', [257.5,962,765,39.5], 'L', [340,982]],
+  ]],
+  ['Open step', [
+    ['.step-head', 'Step header', 'Number block, titles, status, checkbox and ⋮ in one row.', [246,436,788,72], 'L', [256,445]],
+    ['.avatar', 'Step-number block', 'Two-digit number in the status colour, a 3px input-progress bar (.avatar-prog) on its bottom edge, cut bottom-left.', [261,451,42,42]],
+    ['.step-titles', 'Overline + title', 'role=button: Enter/Space opens, ↑/↓/Home/End move between steps.', [318,452,200,40]],
+    ['.status-chip', 'Status beacon', 'LED square + label: In progress, Done, Changed (blinks), Skipped (hatched), Locked.', [881,460,66.6,24]],
+    ['md-checkbox', 'Done checkbox', 'Manual override: a step checked by hand stays done.', [964,463,18,18]],
+    ['md-icon-button + md-menu ', 'Step ⋮ menu', 'Copy, Skip / Reopen, Reset step.', [996,459,24,24]],
+    ['.help', 'Step help', 'One plain sentence (can be hidden from the help dialog).', [318,508,500,20]],
+    ['md-assist-chip', 'Wiki / carried-forward chip', 'Link to the Orca wiki page; carried-forward results (e.g. MVS) appear here in later steps.', [318,544,125,32]],
+    ['md-outlined-text-field', 'Input field', 'Every number and text input. Errors via error-text, warnings via .warn.', [318,588,222.7,56]],
+    ['md-outlined-text-field.expect', 'Expected reading', 'The value read off the print, outlined in the action colour; the cursor lands here when the step opens.', [795.3,588,222.7,56]],
+    ['.calc-btn', 'Calculator cell', 'Rests on the readout\'s top edge (.calc.hang.tl) in steps with a formula. Hover, focus or click shows the formula.', [318,730,34,28]],
+    ['.result', 'Result readout', 'Framed readout: label, value in Share Tech Mono, unit. Square, like the fields around it.', [318,756,700,80], 'L', [330,800]],
+    ['md-filled-button', 'Copy Setting', 'Copies the bare number for Orca. Filled buttons are cut bottom-right.', [837,776,167,40]],
+  ]],
+]};
+const CALC = { ox: 300, oy: 715, w: 750, h: 155, img: 'ui-calc.png', gutter: 260, groups: [
+  ['Close-up', [
+    ['.calc-btn', 'Calculator cell, pinned', 'Filled (aria-expanded=true) while its panel is pinned. Esc, a second click, a click elsewhere or a step switch closes it.', [318,730,34,28], 'L', [319,744]],
+    ['.calc-pop', 'Formula panel', 'role=note, also the cell\'s aria-describedby. Slides down from behind the readout\'s top edge.', [318,756,289,88], 'L', [319,820]],
+    ['.calc-title', 'Panel title', '"Calculation assisted step" in the frame-text colour.', [334,770,200,14], 'R', [528,775]],
+    ['.calc-line', 'Formula lines', 'One per line of the step method\'s equation in steps.config.js.', [334,790,260,44], 'R', [592,812]],
+  ]],
+]};
+
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+
+function flatten(spec, start) {
+  let n = start; const out = [];
+  for (const [group, items] of spec.groups) for (const [code, short, long, r, s, a] of items) out.push({ n: n++, group, code: code.trim(), short, long, r, s, a });
+  return out;
+}
+
+/** Render one figure: wide = side gutters with leader lines; compact = numbered badges on the image only. */
+function render(svg, spec, items, wide) {
+  svg.replaceChildren();
+  const G = wide ? (spec.gutter ?? 300) : 0, P = wide ? 18 : 0;
+  const W = G * 2 + spec.w, H = spec.h + P * 2;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  mk('image', { href: spec.img, x: G, y: P, width: spec.w, height: spec.h }, svg);
+  const X = x => G + x - spec.ox, Y = y => P + y - spec.oy;
+  const mid = spec.ox + spec.w / 2;
+  for (const it of items) {
+    const [x, y, w, h] = it.r;
+    it.side = it.s || (x + w / 2 < mid ? 'L' : 'R');
+    const [ax, ay] = it.a || [it.side === 'L' ? x + Math.min(10, w / 2) : x + w - Math.min(10, w / 2), y + h / 2];
+    it.ax = X(ax); it.ay = Y(ay); it.box = [X(x), Y(y), w, h];
+  }
+  if (wide) {
+    // Spread the labels on each side so they don't overlap, keeping each near its anchor.
+    const S = spec.h < 300 ? 34 : 33, top = P + 14, bottom = H - 14;
+    for (const side of ['L', 'R']) {
+      const list = items.filter(i => i.side === side).sort((a, b) => a.ay - b.ay);
+      list.forEach((it, i) => it.ly = Math.max(it.ay + 4, top, i ? list[i - 1].ly + S : -Infinity));
+      for (let i = list.length - 1; i >= 0; i--) list[i].ly = Math.min(list[i].ly, i === list.length - 1 ? bottom - 14 : list[i + 1].ly - S);
+      list.forEach((it, i) => it.ly = Math.max(it.ly, top, i ? list[i - 1].ly + S : -Infinity));
+    }
+  }
+  const scale = svg.clientWidth ? svg.clientWidth / W : 1;
+  for (const it of items) {
+    const g = mk('g', { class: 'co', 'data-n': it.n }, svg);
+    mk('rect', { class: 'hi', x: it.box[0] - 3, y: it.box[1] - 3, width: it.box[2] + 6, height: it.box[3] + 6 }, g);
+    if (wide) {
+      const L = it.side === 'L', ex = L ? G - 8 : G + spec.w + 8, tx = L ? G - 14 : G + spec.w + 14, my = it.ly - 4.5;
+      const d = `M${ex},${my} H${L ? G + 2 : G + spec.w - 2} L${it.ax},${it.ay}`;
+      mk('path', { class: 'lead-halo', d }, g); mk('path', { class: 'lead', d }, g);
+      mk('circle', { class: 'dot', cx: it.ax, cy: it.ay, r: 3.2 }, g);
+      const t = mk('text', { class: 'lbl', x: tx, y: it.ly, 'text-anchor': L ? 'end' : 'start', tabindex: 0 }, g);
+      const num = document.createElementNS(NS, 'tspan'); num.setAttribute('class', 'num code'); num.textContent = String(it.n).padStart(2, '0') + '  ';
+      const code = document.createElementNS(NS, 'tspan'); code.setAttribute('class', 'code'); code.textContent = it.code;
+      if (L) t.append(code, num); else t.append(num, code);
+      if (L) { num.textContent = '  ' + String(it.n).padStart(2, '0'); }
+      const role = mk('text', { class: 'lbl role', x: tx, y: it.ly + 15, 'text-anchor': L ? 'end' : 'start' }, g); role.textContent = it.short;
+      const title = mk('title', {}, g); title.textContent = `${it.code}: ${it.long}`;
+    } else {
+      const s = Math.max(14, 17 / scale), b = mk('g', { class: 'badge', tabindex: 0 }, g);
+      mk('rect', { x: it.ax - s / 2, y: it.ay - s / 2, width: s, height: s }, b);
+      const t = mk('text', { x: it.ax, y: it.ay, 'font-size': s * 0.62 }, b); t.textContent = it.n;
+      const title = mk('title', {}, g); title.textContent = `${it.n}. ${it.code}: ${it.short}`;
+    }
+  }
+}
+
+function legend(box, items) {
+  box.replaceChildren();
+  const groups = [...new Set(items.map(i => i.group))];
+  for (const gname of groups) {
+    const sec = document.createElement('section'); sec.className = 'group';
+    const h = document.createElement('h3'); h.textContent = gname; sec.append(h);
+    const ol = document.createElement('ol');
+    for (const it of items.filter(i => i.group === gname)) {
+      const li = document.createElement('li'); li.className = 'item'; li.tabIndex = 0; li.dataset.n = it.n;
+      li.innerHTML = `<span class="n">${String(it.n).padStart(2, '0')}</span><span class="c"><code></code></span><span class="d"></span>`;
+      li.querySelector('code').textContent = it.code; li.querySelector('.d').textContent = `${it.short}. ${it.long}`;
+      ol.append(li);
+    }
+    sec.append(ol); box.append(sec);
+  }
+}
+
+function wire(fig, svg, box) {
+  let pinned = null;
+  const show = n => {
+    svg.classList.toggle('focus', n != null);
+    for (const g of svg.querySelectorAll('.co')) g.classList.toggle('on', g.dataset.n == n);
+    for (const li of box.querySelectorAll('.item')) li.classList.toggle('on', li.dataset.n == n);
+  };
+  const nOf = e => e.target.closest('[data-n]')?.dataset.n;
+  for (const el of [svg, box]) {
+    el.addEventListener('pointerover', e => { if (pinned == null) show(nOf(e)); });
+    el.addEventListener('pointerout', () => { if (pinned == null) show(null); });
+    el.addEventListener('focusin', e => show(nOf(e)));
+    el.addEventListener('focusout', () => show(pinned));
+    el.addEventListener('click', e => {
+      const n = nOf(e); pinned = n != null && pinned !== n ? n : null; show(pinned);
+      if (pinned != null && el === box && fig.classList.contains('compact')) {
+        const r = fig.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) fig.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+  }
+}
+
+const mainItems = flatten(MAIN, 1), calcItems = flatten(CALC, mainItems.length + 1);
+const figs = [
+  [document.getElementById('fig-main'), document.getElementById('svg-main'), document.getElementById('legend'), MAIN, mainItems, 1240],
+  [document.getElementById('fig-calc'), document.getElementById('svg-calc'), document.getElementById('legend-calc'), CALC, calcItems, 1180],
+];
+for (const [fig, svg, box, spec, items] of figs) { legend(box, items); wire(fig, svg, box); }
+let last = '';
+function layout() {
+  const key = figs.map(([fig, , , , , min]) => fig.clientWidth >= min - 40).join() + Math.round(document.getElementById('fig-main').clientWidth / 60);
+  if (key === last) return; last = key;
+  for (const [fig, svg, , spec, items, min] of figs) {
+    const wide = fig.clientWidth >= min - 40;
+    fig.classList.toggle('compact', !wide && spec === MAIN);
+    render(svg, spec, items, wide);
+  }
+}
+new ResizeObserver(layout).observe(document.querySelector('.wrap'));
+layout();
+</script>
+</body>
+</html>
+
+</body></html>
