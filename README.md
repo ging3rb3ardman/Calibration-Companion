@@ -7,7 +7,7 @@ out the setting to type into Orca, with a **Copy Setting** button.
 It is **one self-contained HTML file** that works offline: fonts, icons and components are all embedded,
 and it makes no network requests.
 
-**[Use it in your browser](https://ging3rb3ardman.github.io/Calibration-Companion/)** · **[Documentation](https://ging3rb3ardman.github.io/Calibration-Companion/docs/)** · **[Download the HTML file](../../releases/latest)**
+**[Use it in your browser](https://ging3rb3ardman.github.io/Calibration-Companion/)** · **[Documentation](https://ging3rb3ardman.github.io/Calibration-Companion/docs/)** · **[Download the HTML file](../../releases/latest/download/calibration-companion.html)**
 
 <p align="center">
   <img src="screenshots/checklist.png" width="640" alt="Calibration Companion: a filament named Polymaker PETG Black with three of six steps done. The open step, Max volumetric speed, shows its inputs and the calculated result, 11.9 mm³/s, with a Copy Setting button. The other steps are folded above and below it.">
